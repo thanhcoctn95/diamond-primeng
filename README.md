@@ -16,6 +16,8 @@
 </p>
 
 <p align="center">
+  <a href="https://diamond-primeng.vercel.app"><b>Demo</b></a>
+  &nbsp;·&nbsp;
   <a href="#showcase"><b>Showcase</b></a>
   &nbsp;·&nbsp;
   <a href="#màn-hình"><b>Màn hình</b></a>
@@ -30,6 +32,8 @@
 </p>
 
 **Diamond PrimeNG: template admin Diamond dựng lại 1:1 trên Angular 22.** Gồm dashboard, ứng dụng (mail, chat, file, CMS, task), UI kit, trang auth, landing và e-commerce, viết bằng Angular standalone + signals, PrimeNG 21 và Tailwind CSS 4, có cả Light và Dark.
+
+Bản demo: **https://diamond-primeng.vercel.app**
 
 Toàn bộ dữ liệu là **mock** (chưa nối backend thật). Các màn hình nghiệp vụ dùng chung một bộ component bọc PrimeNG trong `src/app/shared`, nên khi nối API chỉ cần thay service.
 
@@ -95,6 +99,8 @@ npm run build        # build production vào dist/
 ```
 
 `src/environments/environment.ts` trỏ API về `http://localhost:8080`. Bản production để trống `apiBaseUrl` và dựa vào nginx reverse proxy (`nginx.conf`, `Dockerfile`).
+
+Deploy Vercel: `vercel.json` đã khai báo lệnh build, thư mục `dist/hrm-mono-frontend/browser` và rewrite mọi đường dẫn về `index.html` cho router Angular. Chạy `vercel deploy --prod`.
 
 ## Màn hình
 
