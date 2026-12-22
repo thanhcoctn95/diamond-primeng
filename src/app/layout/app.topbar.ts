@@ -1,4 +1,5 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppLogo } from './app.logo';
 import { AppBreadcrumb } from './app.breadcrumb';
 import { AppTopbarActions } from './app.topbar-actions';
@@ -12,7 +13,7 @@ import { LayoutService } from './layout.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-topbar]',
   standalone: true,
-  imports: [AppLogo, AppBreadcrumb, AppTopbarActions],
+  imports: [RouterLink, AppLogo, AppBreadcrumb, AppTopbarActions],
   template: `
     <div class="layout-topbar">
       <div class="topbar-left">
@@ -20,10 +21,10 @@ import { LayoutService } from './layout.service';
            (keydown.enter)="layout.toggleMenu()" (keydown.space)="$event.preventDefault(); layout.toggleMenu()">
           <i class="pi pi-chevron-left"></i>
         </a>
-        <app-logo class="horizontal-logo" [showName]="false" />
+        <a routerLink="/" class="contents" aria-label="Diamond PrimeNG - Dashboard"><app-logo class="horizontal-logo" [showName]="false" /></a>
         <span class="topbar-separator"></span>
         <div app-breadcrumb></div>
-        <app-logo class="mobile-logo" [showName]="false" />
+        <a routerLink="/" class="contents" aria-label="Diamond PrimeNG - Dashboard"><app-logo class="mobile-logo" [showName]="false" /></a>
       </div>
       <div class="topbar-right">
         <app-topbar-actions />
