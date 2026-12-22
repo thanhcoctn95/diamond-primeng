@@ -39,6 +39,12 @@ export class NotificationStore {
         </a>
       </li>
       <li class="right-sidebar-item">
+        <a class="right-sidebar-button" href="https://github.com/thanhcoctn95/diamond-primeng" target="_blank" rel="noopener noreferrer"
+           aria-label="GitHub repository" title="GitHub">
+          <i class="pi pi-github"></i>
+        </a>
+      </li>
+      <li class="right-sidebar-item">
         <button type="button" class="app-config-button" aria-label="Configurator" (click)="layout.patch({ configSidebarVisible: true })">
           <i class="pi pi-cog"></i>
         </button>
