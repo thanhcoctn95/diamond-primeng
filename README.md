@@ -1,4 +1,4 @@
-# hrm-mono-frontend
+# diamond-primeng
 
 Frontend Angular dựng lại giao diện template **Diamond** (PrimeNG) với logo **VAPG**, chạy bằng dữ liệu mock (chưa nối backend thật).
 
