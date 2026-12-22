@@ -2,7 +2,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 let uid = 0;
 
-/** Logo VAPG: ô vuông bo góc màu primary + chữ "V" vẽ bằng path (không phụ thuộc font). */
+/** Logo Diamond PrimeNG: ô vuông bo góc màu primary + chữ "D" vẽ bằng path (không phụ thuộc font). */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-logo',
@@ -17,11 +17,11 @@ let uid = 0;
         </linearGradient>
       </defs>
       <rect class="logo-bg" width="32" height="32" rx="9" [attr.fill]="'url(#' + gid + ')'" />
-      <path class="logo-stroke logo-fg-soft" d="M9 10 L16 22.5" />
-      <path class="logo-stroke" d="M16 22.5 L23 10" />
+      <path class="logo-stroke logo-fg-soft" d="M11 9.5 L11 22.5" />
+      <path class="logo-stroke" d="M11 9.5 L15 9.5 A6.5 6.5 0 0 1 15 22.5 L11 22.5" />
     </svg>
     @if (showName()) {
-      <span class="app-name">VAPG</span>
+      <span class="app-name">Diamond PrimeNG</span>
     }
   `,
 })

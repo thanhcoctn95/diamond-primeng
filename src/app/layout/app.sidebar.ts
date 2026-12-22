@@ -32,9 +32,9 @@ const DESKTOP_MIN = 992;
       (focusout)="onFocusOut($event)"
     >
       <div class="sidebar-header">
-        <a class="logo" [routerLink]="['/dashboard/e-commerce']" aria-label="VAPG">
+        <a class="logo" [routerLink]="['/dashboard/e-commerce']" aria-label="Diamond PrimeNG">
           <app-logo class="logo-image" [showName]="false" />
-          <span class="app-name title-h7">VAPG</span>
+          <span class="app-name title-h7">Diamond PrimeNG</span>
         </a>
         <button type="button" aria-label="Anchor sidebar" class="layout-sidebar-anchor z-2" (click)="onAnchorToggle()"></button>
       </div>

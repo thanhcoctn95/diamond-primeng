@@ -5,8 +5,8 @@ const IMG = '/demo/images/auth/';
 /** Ảnh minh hoạ cột phải của các trang auth dạng 2 cột. */
 export const AUTH_SIDE_IMAGE = { src: IMG + 'auth-image.svg', alt: 'Auth Image', width: 586, height: 676 };
 
-/** Dòng bản quyền dưới form (Diamond: "©<năm> PrimeTek" → VAPG). */
-export const AUTH_COPYRIGHT_OWNER = 'VAPG';
+/** Dòng bản quyền dưới form (Diamond: "©<năm> PrimeTek" → Diamond PrimeNG). */
+export const AUTH_COPYRIGHT_OWNER = 'Diamond PrimeNG';
 
 export const LOGIN_TEXT = {
   title: 'Login',

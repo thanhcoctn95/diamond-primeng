@@ -4,7 +4,7 @@ import { AppLogo } from '../../layout/app.logo';
 import { CustomTableComponent } from '../../shared/components/custom-table/custom-table.component';
 import { INVOICE, INVOICE_LINES } from '../../mock/pages/pages.mock';
 
-/** Pages / Invoice (1:1 với Diamond, logo VAPG). */
+/** Pages / Invoice (1:1 với Diamond, logo Diamond PrimeNG). */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-invoice',

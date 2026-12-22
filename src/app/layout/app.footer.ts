@@ -10,9 +10,9 @@ import { AppLogo } from './app.logo';
     <div class="layout-footer">
       <div class="footer-logo-container">
         <app-logo class="footer-logo-image" [showName]="false" />
-        <span class="footer-app-name">VAPG</span>
+        <span class="footer-app-name">Diamond PrimeNG</span>
       </div>
-      <span class="footer-copyright">© VAPG - {{ year }}</span>
+      <span class="footer-copyright">© Diamond PrimeNG - {{ year }}</span>
     </div>
   `,
 })

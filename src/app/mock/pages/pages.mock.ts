@@ -1,4 +1,4 @@
-/** Mock dữ liệu các trang Pages: Invoice, About Us, Help, FAQ, Empty (1:1 với Diamond, tên sản phẩm đổi thành VAPG). */
+/** Mock dữ liệu các trang Pages: Invoice, About Us, Help, FAQ, Empty (1:1 với Diamond, tên sản phẩm đổi thành Diamond PrimeNG). */
 
 /* ---------------- Invoice ---------------- */
 export interface InvoiceLine {
@@ -78,8 +78,8 @@ export interface HelpFaq {
 export const HELP = {
   titleLine1: 'Advice and answers',
   titlePrefix: 'from the ',
-  titleHighlight: 'VAPG team',
-  subtitle: 'Get valuable advice and expert answers directly from the VAPG team.',
+  titleHighlight: 'Diamond PrimeNG team',
+  subtitle: 'Get valuable advice and expert answers directly from the Diamond PrimeNG team.',
   searchPlaceholder: 'Search',
   viewAll: 'View all',
 };

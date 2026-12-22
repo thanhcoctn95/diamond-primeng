@@ -6,7 +6,7 @@ import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { HELP, HELP_FAQS, HELP_TOPICS } from '../../mock/pages/pages.mock';
 
-/** Pages / Help (1:1 với Diamond, "Diamond team" → "VAPG team"): tiêu đề + tìm kiếm, 6 chủ đề, accordion câu hỏi. */
+/** Pages / Help (1:1 với Diamond, "Diamond team" → "Diamond PrimeNG team"): tiêu đề + tìm kiếm, 6 chủ đề, accordion câu hỏi. */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-help',

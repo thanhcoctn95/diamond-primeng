@@ -1,5 +1,5 @@
 /**
- * Mock nội dung trang Start / Documentation (cùng cấu trúc, tiêu đề với Diamond; tên sản phẩm là VAPG,
+ * Mock nội dung trang Start / Documentation (cùng cấu trúc, tiêu đề với Diamond; tên sản phẩm là Diamond PrimeNG,
  * phiên bản và đường dẫn file theo dự án này).
  *
  * Đoạn văn là mảng các phần: chuỗi thường, `{ path }` (span màu primary), `{ code }` (nhãn code nền highlight).
@@ -25,7 +25,7 @@ export const DOC_SECTIONS: DocSection[] = [
       {
         type: 'p',
         parts: [
-          'VAPG is an application template for Angular and is distributed as a CLI project. Current versions are Angular v21 with PrimeNG v21. In case CLI is not installed already, use the command below to set it up.',
+          'Diamond PrimeNG is an application template for Angular and is distributed as a CLI project. Current versions are Angular v22 with PrimeNG v21. In case CLI is not installed already, use the command below to set it up.',
         ],
       },
       { type: 'pre', code: 'npm install -g @angular/cli' },
@@ -45,7 +45,7 @@ export const DOC_SECTIONS: DocSection[] = [
       {
         type: 'p',
         parts: [
-          'VAPG consists of a couple folders, demos and layout have been separated so that you can easily remove what is not necessary for your application like the demos.',
+          'Diamond PrimeNG consists of a couple folders, demos and layout have been separated so that you can easily remove what is not necessary for your application like the demos.',
         ],
       },
       {

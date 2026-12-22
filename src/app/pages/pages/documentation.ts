@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DOC_SECTIONS, DOC_TITLE, type DocInline } from '../../mock/pages/documentation.mock';
 
-/** Start / Documentation: cùng cấu trúc, tiêu đề với trang Documentation của Diamond (nội dung cho VAPG). */
+/** Start / Documentation: cùng cấu trúc, tiêu đề với trang Documentation của Diamond (nội dung cho Diamond PrimeNG). */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-documentation',

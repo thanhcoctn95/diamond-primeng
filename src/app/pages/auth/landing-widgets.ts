@@ -51,7 +51,7 @@ const NAV_ACTIVE = 'bg-surface-50 border-surface-200 dark:bg-surface-950 dark:bo
         <div class="py-4 pl-4 md:pl-7 pr-4 rounded-2xl border border-surface-200 dark:border-surface-800 bg-surface-0 dark:bg-surface-950 transition-all">
           <div class="flex items-center justify-between">
             <div class="flex-1 flex">
-              <a routerLink="/landing" aria-label="VAPG" class="lp-logo w-fit"><app-logo /></a>
+              <a routerLink="/landing" aria-label="Diamond PrimeNG" class="lp-logo w-fit"><app-logo /></a>
             </div>
             <ul class="flex-none hidden md:flex items-center gap-2">
               @for (l of nav; track l.url) {
@@ -314,7 +314,7 @@ export class LandingFaq {
       <div class="relative z-20 lp-container mx-auto md:pt-20 md:pb-14 py-8">
         <footer class="flex items-center justify-between md:flex-row flex-col gap-8 md:gap-0">
           <div class="flex items-center md:flex-row flex-col gap-8 md:gap-0">
-            <a routerLink="/" aria-label="VAPG" class="lp-logo"><app-logo /></a>
+            <a routerLink="/" aria-label="Diamond PrimeNG" class="lp-logo"><app-logo /></a>
             <div class="h-4 w-px bg-surface-200 dark:bg-surface-800 mx-4 md:block hidden"></div>
             <ul class="flex items-center gap-4">
               @for (l of links; track l.label) {

@@ -27,7 +27,7 @@ export const LANDING_SOCIALS = [
   { label: 'Discord', icon: 'pi pi-discord' },
 ];
 
-export const LANDING_COPYRIGHT_OWNER = 'VAPG';
+export const LANDING_COPYRIGHT_OWNER = 'Diamond PrimeNG';
 
 /** Ảnh có bản dark riêng: src(dark) = tên-dark.png */
 export function landingImg(name: string, dark: boolean): string {

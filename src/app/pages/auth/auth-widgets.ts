@@ -195,7 +195,7 @@ export class AppleIcon {}
     <section class="min-h-screen flex items-center lg:items-start lg:py-20 justify-center animate-fadein animate-duration-300 animate-ease-in max-w-400 mx-auto px-6">
       <div class="flex w-full h-full justify-center gap-12">
         <div class="flex flex-col w-full lg:w-auto py-20 lg:min-w-120">
-          <a routerLink="/" aria-label="VAPG" class="lp-logo flex items-center justify-center lg:justify-start mb-8">
+          <a routerLink="/" aria-label="Diamond PrimeNG" class="lp-logo flex items-center justify-center lg:justify-start mb-8">
             <app-logo />
           </a>
           <div class="flex flex-col justify-center grow">
