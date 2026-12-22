@@ -4,8 +4,7 @@ import {
   computed,
   inject,
   input,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
@@ -31,6 +30,7 @@ import { UserStore } from './user.store';
 
 /** Khung chung cho mỗi bước: tiêu đề + gạch đứt + vùng nội dung + nút Cancel/Continue. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-create-step',
   standalone: true,
   imports: [CustomButtonComponent],
@@ -125,6 +125,7 @@ export class CreateStep {
 
 /** Một dòng form: nhãn + mô tả bên trái, control bên phải. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-create-row',
   standalone: true,
   host: { class: 'contents' },
@@ -160,6 +161,7 @@ export class CreateRow {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-basic-information',
   standalone: true,
   imports: [FormsModule, CustomInputComponent, CreateStep, CreateRow],
@@ -296,6 +298,7 @@ export class BasicInformation {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-business-information',
   standalone: true,
   imports: [
@@ -416,6 +419,7 @@ export class BusinessInformation {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-location-information',
   standalone: true,
   imports: [FormsModule, CustomInputComponent, CustomDropdownComponent, CreateStep, CreateRow],
@@ -474,6 +478,7 @@ export class LocationInformation {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-authorization',
   standalone: true,
   imports: [
@@ -543,6 +548,7 @@ export class Authorization {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-account-status',
   standalone: true,
   imports: [

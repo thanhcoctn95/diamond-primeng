@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppMenuItem } from './app.menuitem';
 import { APP_MENU } from './menu.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-menu]',
   standalone: true,
   imports: [AppMenuItem],

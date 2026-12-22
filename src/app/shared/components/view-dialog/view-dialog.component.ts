@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -15,6 +15,7 @@ import { I18nService } from '../../i18n/i18n.service';
 import { formatDisplayDateTime } from '../../utils/date.util';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-dialog',
   standalone: true,
   imports: [

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -21,6 +21,7 @@ import {
 } from '../../mock/uikit/message.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-message',
   standalone: true,
   imports: [NgTemplateOutlet, ButtonModule, InputMaskModule, InputTextModule, MessageModule, CustomButtonComponent, NotificationToastComponent],

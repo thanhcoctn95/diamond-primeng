@@ -10,8 +10,7 @@ import {
   computed,
   inject,
   signal,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
 /**
@@ -32,6 +31,7 @@ import { NgTemplateOutlet } from '@angular/common';
  * - Bàn phím: khi focus vào dải, ← / → chuyển item, Home / End về đầu / cuối.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-carousel',
   standalone: true,
   imports: [NgTemplateOutlet],

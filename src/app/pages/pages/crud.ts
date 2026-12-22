@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
@@ -32,6 +32,7 @@ type Severity = 'success' | 'warn' | 'danger' | 'info';
  * Bảng dùng app-custom-table (variant 'plain'), form dùng các control dùng chung trong shared/components.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-crud',
   standalone: true,
   imports: [

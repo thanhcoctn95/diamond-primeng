@@ -8,8 +8,7 @@ import {
   Output,
   computed,
   signal,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DialogModule } from 'primeng/dialog';
 
@@ -32,6 +31,7 @@ export interface ImageViewerItem {
  *      <app-image-viewer [(visible)]="open" [imageUrl]="url" [toolbar]="true" />
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-image-viewer',
   standalone: true,
   imports: [CommonModule, DialogModule],

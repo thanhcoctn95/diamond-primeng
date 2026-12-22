@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, effect, inject, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, effect, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
@@ -17,6 +17,7 @@ const DESKTOP_MIN = 992;
  * - Horizontal: topbar nằm trong sidebar (thanh ngang).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-sidebar]',
   standalone: true,
   imports: [RouterLink, AppLogo, AppMenu, AppTopbar],

@@ -6,8 +6,7 @@ import {
   Input,
   Output,
   ViewChild,
-  OnDestroy,
-} from '@angular/core';
+  OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ImagePreviewComponent } from '../image-preview/image-preview.component';
 import { I18nService } from '../../i18n/i18n.service';
@@ -27,6 +26,7 @@ import { I18nService } from '../../i18n/i18n.service';
  * </app-avatar-upload>
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-avatar-upload',
   standalone: true,
   imports: [CommonModule, ImagePreviewComponent],

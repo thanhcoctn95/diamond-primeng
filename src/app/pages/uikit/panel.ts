@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { AccordionModule } from 'primeng/accordion';
 import { AvatarModule } from 'primeng/avatar';
@@ -27,6 +27,7 @@ import {
 } from '../../mock/uikit/panel.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-panel',
   standalone: true,
   imports: [

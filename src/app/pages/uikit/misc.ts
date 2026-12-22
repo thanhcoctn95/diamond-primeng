@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutoFocusModule } from 'primeng/autofocus';
 import { AvatarModule } from 'primeng/avatar';
@@ -38,6 +38,7 @@ import {
 } from '../../mock/uikit/misc.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-misc',
   standalone: true,
   imports: [

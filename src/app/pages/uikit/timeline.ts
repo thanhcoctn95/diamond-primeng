@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { TimelineModule } from 'primeng/timeline';
 import { TIMELINE_EVENTS, TIMELINE_RICH_EVENTS, TIMELINE_TRACK_LABEL, TIMELINE_YEARS } from '../../mock/uikit/timeline.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-timeline',
   standalone: true,
   imports: [AvatarModule, ButtonModule, TimelineModule],

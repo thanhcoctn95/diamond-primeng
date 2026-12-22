@@ -5,8 +5,7 @@ import {
   Output,
   AfterViewInit,
   HostBinding,
-  ElementRef,
-} from '@angular/core';
+  ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TreeNode } from 'primeng/api';
@@ -16,6 +15,7 @@ import { TreeSelectModule } from 'primeng/treeselect';
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-tree-select',
   standalone: true,
   imports: [CommonModule, FormsModule, TreeSelectModule],

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -23,6 +23,7 @@ import {
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-ecommerce-dashboard',
   standalone: true,
   imports: [NgTemplateOutlet, FormsModule, ButtonModule, ChartModule, DividerModule, SelectModule, TagModule, MeterChart],

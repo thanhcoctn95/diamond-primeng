@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ChartModule } from 'primeng/chart';
 import { FluidModule } from 'primeng/fluid';
 import { LayoutService } from '../../layout/layout.service';
@@ -8,6 +8,7 @@ import { BAR_CHART, LINE_CHART, PIE_CHART, POLAR_CHART, RADAR_CHART } from '../.
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-charts',
   standalone: true,
   imports: [ChartModule, FluidModule],

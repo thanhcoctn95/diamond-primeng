@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
@@ -6,6 +6,7 @@ import { LayoutService } from './layout.service';
 
 /** Hộp tìm kiếm (nút kính lúp trên topbar). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-search',
   standalone: true,
   imports: [FormsModule, DialogModule, InputTextModule],

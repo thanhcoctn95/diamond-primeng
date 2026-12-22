@@ -6,8 +6,7 @@ import {
   Output,
   computed,
   signal,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 
 let cmdSeq = 0;
@@ -33,6 +32,7 @@ interface CommandRow {
  * - `showFooter` (mặc định true): dòng gợi ý phím ở cuối.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-command-menu',
   standalone: true,
   host: { class: 'app-command-menu' },

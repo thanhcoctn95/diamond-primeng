@@ -1,4 +1,4 @@
-import { Component, Injectable, computed, inject, signal } from '@angular/core';
+import { Component, Injectable, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { KeyClickDirective } from '../shared/directives/key-click.directive';
 import { Router } from '@angular/router';
 import { BadgeModule } from 'primeng/badge';
@@ -27,6 +27,7 @@ export class NotificationStore {
 
 /** Cụm nút bên phải topbar: tìm kiếm, cấu hình, thông báo, tài khoản, panel phải. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-topbar-actions',
   standalone: true,
   imports: [BadgeModule, OverlayBadgeModule, PopoverModule, RippleModule, KeyClickDirective],

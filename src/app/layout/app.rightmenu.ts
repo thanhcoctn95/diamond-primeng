@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
@@ -10,6 +10,7 @@ import { MOCK_ACTIVITIES, MOCK_SHIPMENT, MOCK_WITHDRAW_CARDS } from '../mock/lay
 
 /** Panel bên phải (nút cuối topbar). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-rightmenu',
   standalone: true,
   imports: [FormsModule, ButtonModule, DividerModule, DrawerModule, InputTextModule, SelectModule],

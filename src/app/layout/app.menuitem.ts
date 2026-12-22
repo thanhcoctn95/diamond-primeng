@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, effect, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { IsActiveMatchOptions, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { RippleModule } from 'primeng/ripple';
 import { TooltipModule } from 'primeng/tooltip';
@@ -14,6 +14,7 @@ const EXACT: IsActiveMatchOptions = { paths: 'exact', queryParams: 'ignored', ma
  * - Slim/Compact/Horizontal (desktop): nhóm cấp 1 mở popup nổi (CSS position: fixed), rê sang nhóm khác thì chuyển.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-menuitem]',
   standalone: true,
   imports: [RouterLink, RouterLinkActive, RippleModule, TooltipModule],

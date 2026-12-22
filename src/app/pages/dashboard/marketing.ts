@@ -1,4 +1,4 @@
-import { Component, computed, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
@@ -24,6 +24,7 @@ import { CustomTableComponent } from '../../shared/components/custom-table/custo
 import { CustomMeter, LineChart, MultiLineChart } from './dash-charts';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-marketing-dashboard',
   standalone: true,
   imports: [

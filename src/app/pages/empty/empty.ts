@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 /** Trang trống dùng tạm cho các mục menu chưa làm. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-empty',
   standalone: true,
   template: `

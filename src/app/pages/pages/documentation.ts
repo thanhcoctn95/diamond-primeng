@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DOC_SECTIONS, DOC_TITLE, type DocInline } from '../../mock/pages/documentation.mock';
 
 /** Start / Documentation: cùng cấu trúc, tiêu đề với trang Documentation của Diamond (nội dung cho VAPG). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-documentation',
   standalone: true,
   styles: [

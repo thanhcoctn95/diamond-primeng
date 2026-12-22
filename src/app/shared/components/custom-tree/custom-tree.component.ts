@@ -11,8 +11,7 @@ import {
   type OnInit,
   Output,
   type SimpleChanges,
-  type TemplateRef,
-} from '@angular/core';
+  type TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   type ControlValueAccessor,
@@ -27,6 +26,7 @@ import { CustomInputComponent } from '../custom-input/custom-input.component';
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-tree',
   standalone: true,
   imports: [

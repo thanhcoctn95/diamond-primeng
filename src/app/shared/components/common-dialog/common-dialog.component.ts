@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { CustomButtonComponent } from '../custom-button/custom-button.component';
@@ -52,6 +52,7 @@ export interface DialogConfig {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-common-dialog',
   standalone: true,
   imports: [CommonModule, FormsModule, CustomButtonComponent],

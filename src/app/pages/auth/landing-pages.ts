@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
+import { Component, ViewEncapsulation, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -39,6 +39,7 @@ const SH_B =
 
 /** /landing — hero, 3 section tính năng, CTA, nhận xét khách hàng, FAQ, footer. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing-page',
   standalone: true,
   host: { class: 'block' },
@@ -251,6 +252,7 @@ export class LandingPage {
 
 /** /landing/contact — hero + thẻ liên hệ & form, 2 văn phòng, nhận xét, FAQ, footer. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-contact-page',
   standalone: true,
   host: { class: 'block' },
@@ -385,6 +387,7 @@ const FEATURE_SH_BOX = 'shadow-[0px_20px_52px_0px_rgba(0,0,0,0.04),0px_112px_31p
 
 /** /landing/features — hero 3 box + logo, 2 section tính năng, CTA, nhận xét, FAQ, footer. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-features-page',
   standalone: true,
   host: { class: 'block' },
@@ -500,6 +503,7 @@ export class FeaturesPage {
 
 /** /landing/pricing — công tắc Monthly/Yearly, 3 gói, bảng so sánh (header dính), CTA, nhận xét, footer. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-pricing-page',
   standalone: true,
   host: { class: 'block' },

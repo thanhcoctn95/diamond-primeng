@@ -5,8 +5,7 @@ import {
   EventEmitter,
   forwardRef,
   Input,
-  Output,
-} from '@angular/core';
+  Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   type ControlValueAccessor,
   type FormGroup,
@@ -24,6 +23,7 @@ export interface RadioOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-radio-group',
   standalone: true,
   imports: [

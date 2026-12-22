@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { ORDER_SUMMARY } from '../../mock/ecommerce/order-summary.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-order-summary',
   standalone: true,
   imports: [CurrencyPipe, ButtonModule],

@@ -4,8 +4,7 @@ import {
   inject,
   Input,
   Output,
-  OnDestroy,
-} from '@angular/core';
+  OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ImagePreviewComponent } from '../image-preview/image-preview.component';
 import { I18nService } from '../../i18n/i18n.service';
@@ -32,6 +31,7 @@ export interface ImageItem {
  * </app-multi-image-upload>
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-multi-image-upload',
   standalone: true,
   imports: [CommonModule, ImagePreviewComponent],

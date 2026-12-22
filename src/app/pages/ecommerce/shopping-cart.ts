@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,6 +19,7 @@ import {
 import { CartStore } from './cart.store';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-shopping-cart',
   standalone: true,
   imports: [

@@ -4,12 +4,12 @@ import {
   Output,
   EventEmitter,
   ContentChild,
-  TemplateRef,
-} from '@angular/core';
+  TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PanelModule } from 'primeng/panel';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-panel',
   standalone: true,
   imports: [CommonModule, PanelModule],

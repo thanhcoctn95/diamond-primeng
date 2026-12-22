@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AppLogo } from './app.logo';
 import { AppBreadcrumb } from './app.breadcrumb';
 import { AppTopbarActions } from './app.topbar-actions';
@@ -9,6 +9,7 @@ import { LayoutService } from './layout.service';
  * chevron-left (static) → chevron-right (static đã thu / overlay) → bars (mobile).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-topbar]',
   standalone: true,
   imports: [AppLogo, AppBreadcrumb, AppTopbarActions],

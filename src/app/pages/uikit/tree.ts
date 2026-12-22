@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import type { TreeNode } from 'primeng/api';
 import { TagModule } from 'primeng/tag';
 import { TreeTableModule } from 'primeng/treetable';
@@ -11,6 +11,7 @@ import {
 } from '../../mock/uikit/tree.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-tree',
   standalone: true,
   imports: [CustomTreeComponent, TreeTableModule, TagModule],

@@ -9,8 +9,7 @@ import {
   ElementRef,
   inject,
   ContentChild,
-  TemplateRef,
-} from '@angular/core';
+  TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   NG_VALUE_ACCESSOR,
@@ -26,6 +25,7 @@ import { MessageErrorCustomComponent } from '../message-error/message-error-cust
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-dropdown',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },

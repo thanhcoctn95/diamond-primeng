@@ -1,4 +1,4 @@
-import { Component, computed, signal, type TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, signal, type TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -41,6 +41,7 @@ const BASE_CONFIG = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-table',
   standalone: true,
   imports: [

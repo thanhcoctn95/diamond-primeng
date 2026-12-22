@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
@@ -16,6 +16,7 @@ const TITLE_ONLY_GROUPS = new Set(['Dashboards']);
  * - Route không có trong menu: chỉ tiêu đề route.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-breadcrumb]',
   standalone: true,
   template: `

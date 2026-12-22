@@ -1,10 +1,11 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { CMS_ARTICLE } from '../../mock/apps-cms/cms.mock';
 
 /** Thân bài viết dùng chung cho CMS Detail và Detail 2 (Detail 2 có thêm id mục lục + mục Workforce). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cms-article',
   standalone: true,
   imports: [NgTemplateOutlet, ButtonModule],

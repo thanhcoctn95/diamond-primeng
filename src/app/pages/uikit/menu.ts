@@ -1,4 +1,4 @@
-import { Component, HostListener, viewChild } from '@angular/core';
+import { Component, HostListener, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BadgeModule } from 'primeng/badge';
@@ -32,6 +32,7 @@ import {
 } from '../../mock/uikit/menu.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-menu',
   standalone: true,
   imports: [

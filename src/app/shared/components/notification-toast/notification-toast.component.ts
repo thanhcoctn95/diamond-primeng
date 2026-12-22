@@ -10,8 +10,7 @@ import {
   afterNextRender,
   computed,
   inject,
-  signal,
-} from '@angular/core';
+  signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { MessageService, ToastMessageOptions } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
@@ -72,6 +71,7 @@ let uidSeq = 0;
  * - `width`: chiều rộng (mặc định 18.75rem như Diamond; null = token --p-toast-width).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-notification-toast',
   standalone: true,
   imports: [NgTemplateOutlet, NgStyle, ToastModule],

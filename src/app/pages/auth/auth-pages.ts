@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, inject } from '@angular/core';
+import { Component, ViewEncapsulation, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -25,6 +25,7 @@ const OUTLINE_BUTTON =
 
 /** /auth/login — đăng nhập giả lập: submit là vào dashboard. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-login',
   standalone: true,
   imports: [FormsModule, RouterLink, CheckboxModule, InputTextModule, AuthSplit, GoogleIcon, AppleIcon],
@@ -69,6 +70,7 @@ export class Login {
 
 /** /auth/register — submit chuyển sang trang xác minh (như Diamond). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-register',
   standalone: true,
   imports: [FormsModule, RouterLink, CheckboxModule, InputTextModule, AuthSplit, GoogleIcon, AppleIcon],
@@ -113,6 +115,7 @@ export class Register {
 
 /** /auth/forgot-password — Submit → tạo mật khẩu mới, Cancel → đăng nhập (giả lập). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-forgot-password',
   standalone: true,
   imports: [FormsModule, InputTextModule, AuthSplit],
@@ -147,6 +150,7 @@ export class ForgotPassword {
 
 /** /auth/new-password — Submit / Cancel → đăng nhập (giả lập). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-new-password',
   standalone: true,
   imports: [FormsModule, InputTextModule, AuthSplit],
@@ -182,6 +186,7 @@ export class NewPassword {
 
 /** /auth/register/verification — Cancel → Register (như Diamond), Verify → dashboard (giả lập). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-verification',
   standalone: true,
   imports: [FormsModule, InputOtpModule, AuthSplit],
@@ -212,6 +217,7 @@ export class Verification {
 
 /** /auth/lock-screen — Unlock → dashboard (giả lập). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-lock-screen',
   standalone: true,
   imports: [FormsModule, InputTextModule, AuthSplit],
@@ -244,6 +250,7 @@ export class LockScreen {
 
 /** Trang lỗi (404 / Error, Access Denied, Oops) — nội dung lấy từ route data `page` (mặc định 404). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-error-page',
   standalone: true,
   imports: [RouterLink, LazyImage, AuthConfigurator],

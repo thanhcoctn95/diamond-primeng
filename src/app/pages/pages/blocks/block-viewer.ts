@@ -1,4 +1,4 @@
-import { Component, booleanAttribute, input, signal } from '@angular/core';
+import { Component, booleanAttribute, input, signal, ChangeDetectionStrategy } from '@angular/core';
 
 type BlockView = 'preview' | 'code';
 
@@ -7,6 +7,7 @@ type BlockView = 'preview' | 'code';
  * nút sao chép mã (spinner → dấu tích 2s → biểu tượng copy), phần thân là nội dung chiếu (ng-content) hoặc mã.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'block-viewer',
   standalone: true,
   styles: [

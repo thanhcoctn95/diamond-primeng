@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, computed, effect, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfirmationService, MenuItem } from 'primeng/api';
@@ -25,6 +25,7 @@ import {
 
 /** Apps / Chat – 1:1 với Diamond (/apps/chat). Dữ liệu trong bộ nhớ (signal). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-chat',
   standalone: true,
   imports: [

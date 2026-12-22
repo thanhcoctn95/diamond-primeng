@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ChartModule } from 'primeng/chart';
 import { MeterGroupModule } from 'primeng/metergroup';
 import type { Chart, Plugin, ScriptableContext, TooltipModel } from 'chart.js';
@@ -86,6 +86,7 @@ function smallTooltip(prefix: string) {
 /* Mini line chart (thẻ tiền tệ Banking)                              */
 /* ------------------------------------------------------------------ */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'mini-line-chart',
   standalone: true,
   imports: [ChartModule],
@@ -182,6 +183,7 @@ export class MiniLineChart {
 /* Multi line chart theo thời gian (Income/Expenditure, Total Visitor) */
 /* ------------------------------------------------------------------ */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'multi-line-chart',
   standalone: true,
   imports: [ChartModule],
@@ -343,6 +345,7 @@ export class MultiLineChart {
 /* Line chart 1 dataset theo thời gian (thẻ thống kê Marketing)        */
 /* ------------------------------------------------------------------ */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'line-chart',
   standalone: true,
   imports: [ChartModule],
@@ -450,6 +453,7 @@ export class LineChart {
 /* Gauge (Credit Score)                                               */
 /* ------------------------------------------------------------------ */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'gauge-chart',
   standalone: true,
   imports: [ChartModule],
@@ -523,6 +527,7 @@ export class GaugeChart {
 /* Custom meter (MeterGroup + nhãn dưới thanh)                         */
 /* ------------------------------------------------------------------ */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'custom-meter',
   standalone: true,
   imports: [MeterGroupModule],

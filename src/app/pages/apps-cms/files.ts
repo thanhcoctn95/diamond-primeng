@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { KeyClickDirective } from '../../shared/directives/key-click.directive';
 import { FormsModule } from '@angular/forms';
 import { ConfirmationService, type MenuItem, type SortEvent } from 'primeng/api';
@@ -38,6 +38,7 @@ const today = () => new Date().toLocaleDateString('en-US', { month: 'short', day
 
 /** Apps / Files — quản lý file: hoạt động, dung lượng, ghim, bảng tài liệu + drawer thêm/sửa (dữ liệu trong bộ nhớ). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-files',
   standalone: true,
   imports: [

@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AccordionModule } from 'primeng/accordion';
 import { FAQ, FAQ_CATEGORIES } from '../../mock/pages/pages.mock';
 
 /** Pages / FAQ (1:1 với Diamond): danh mục bên trái, accordion câu hỏi của danh mục đang chọn. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-faq',
   standalone: true,
   imports: [AccordionModule],

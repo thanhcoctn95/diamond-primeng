@@ -6,8 +6,7 @@ import {
   forwardRef,
   inject,
   Input,
-  Output,
-} from '@angular/core';
+  Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   type ControlValueAccessor,
   type FormGroup,
@@ -19,6 +18,7 @@ import { MessageErrorCustomComponent } from '../message-error/message-error-cust
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-number-input',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },

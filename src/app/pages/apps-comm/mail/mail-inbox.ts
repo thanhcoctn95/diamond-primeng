@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,6 +32,7 @@ const VIEW_FILTERS: Record<MailView, (e: MailItem) => boolean> = {
 
 /** Apps / Mail / Inbox – 1:1 với Diamond (/apps/mail/inbox). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-mail-inbox',
   standalone: true,
   imports: [
@@ -207,7 +208,7 @@ const VIEW_FILTERS: Record<MailView, (e: MailItem) => boolean> = {
       <div
         class="flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-colors"
         [class]="active ? 'bg-primary text-surface-0 dark:text-surface-900 shadow-sm' : 'text-surface-500 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-700'"
-        (click)="category ? selectCategory(item.label) : selectMenu(item.label); inDrawer && (showMenuDrawer = false)"
+        (click)="category ? selectCategory(item.label) : selectMenu(item.label); inDrawer ? (showMenuDrawer = false) : null"
       >
         <i class="text-xs" [class]="item.icon"></i>
         <span class="flex-1 text-base font-medium">{{ item.label }}</span>

@@ -5,8 +5,7 @@ import {
   forwardRef,
   inject,
   Input,
-  Output,
-} from '@angular/core';
+  Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   ControlValueAccessor,
   FormGroup,
@@ -23,6 +22,7 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-input',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },

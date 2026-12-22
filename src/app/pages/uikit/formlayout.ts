@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FluidModule } from 'primeng/fluid';
 import { CustomInputComponent } from '../../shared/components/custom-input/custom-input.component';
@@ -8,6 +8,7 @@ import { FORM_LAYOUT_STATES } from '../../mock/uikit/formlayout.mock';
 
 /** UI Kit / Form Layout – 1:1 với diamond.primeng.dev/uikit/formlayout, dựng bằng shared components. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-formlayout',
   standalone: true,
   imports: [FormsModule, FluidModule, CustomInputComponent, CustomDropdownComponent, CustomButtonComponent],

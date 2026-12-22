@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppLogo } from './app.logo';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: '[app-footer]',
   standalone: true,
   imports: [AppLogo],

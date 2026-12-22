@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
@@ -7,6 +7,7 @@ import { FILE_BASIC_UPLOAD_LABEL, FILE_UPLOAD_CONFIG, FILE_UPLOAD_TOAST } from '
 
 /** UI Kit / File — upload giả lập (customUpload, không có backend), thành công thì báo toast. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-file',
   standalone: true,
   imports: [ButtonModule, ToastModule, CustomFileUploadComponent],

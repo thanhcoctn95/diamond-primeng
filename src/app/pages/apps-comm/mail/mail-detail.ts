@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
@@ -13,6 +13,7 @@ import { MailService, mailInitials } from './mail.service';
 
 /** Apps / Mail / Detail – 1:1 với Diamond (/apps/mail/detail/:id). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-mail-detail',
   standalone: true,
   imports: [FormsModule, AvatarModule, ButtonModule, MenuModule, PopoverModule, TextareaModule, TooltipModule],

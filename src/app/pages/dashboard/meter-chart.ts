@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import type { MeterColumn } from '../../mock/dashboard.mock';
 
 /**
@@ -6,6 +6,7 @@ import type { MeterColumn } from '../../mock/dashboard.mock';
  * mỗi cột có vạch trên/dưới, rãnh mảnh, và thanh bo tròn cao theo %.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'meter-chart',
   standalone: true,
   host: { class: 'flex gap-5' },

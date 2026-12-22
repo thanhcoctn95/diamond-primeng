@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { TagModule } from 'primeng/tag';
@@ -7,6 +7,7 @@ import { CmsArticle } from './cms-article';
 
 /** Apps / CMS / Detail — bài viết có ảnh hero + cột thông tin bên phải. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cms-detail',
   standalone: true,
   imports: [ButtonModule, DividerModule, TagModule, CmsArticle],

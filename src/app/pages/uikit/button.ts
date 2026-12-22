@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonGroupModule } from 'primeng/buttongroup';
 import { SplitButtonModule } from 'primeng/splitbutton';
@@ -14,6 +14,7 @@ import {
 
 /** UI Kit / Button – 1:1 với diamond.primeng.dev/uikit/button, dựng bằng app-custom-button. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-button',
   standalone: true,
   imports: [NgTemplateOutlet, ButtonGroupModule, SplitButtonModule, CustomButtonComponent],

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -19,6 +19,7 @@ import {
 import { CartStore } from './cart.store';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-product-overview',
   standalone: true,
   imports: [
@@ -129,7 +130,7 @@ import { CartStore } from './cart.store';
                         : 'border-surface-200 dark:border-surface-700 ' +
                           (s.available ? 'cursor-pointer' : 'cursor-default')
                     "
-                    (click)="s.available && selectedSize.set(s.label)"
+                    (click)="s.available ? selectedSize.set(s.label) : null"
                   >
                     <div
                       class="relative w-full h-full flex justify-center items-center rounded-lg"

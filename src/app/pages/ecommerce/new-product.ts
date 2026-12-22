@@ -3,8 +3,7 @@ import {
   ElementRef,
   computed,
   signal,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MenuItem, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -32,6 +31,7 @@ import {
 type UploadTarget = 'cover' | 'image1' | 'image2' | 'image3';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-new-product',
   standalone: true,
   imports: [

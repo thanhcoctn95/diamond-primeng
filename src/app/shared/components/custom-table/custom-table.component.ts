@@ -16,8 +16,7 @@ import {
   type TemplateRef,
   ViewChild,
   ViewChildren,
-  type QueryList,
-} from '@angular/core';
+  type QueryList, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -60,6 +59,7 @@ import { formatDisplayDateTime } from '../../utils/date.util';
  * Content templates: #captionTemplate (context $implicit = this component), #rowExpansionTemplate, ...
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-table',
   standalone: true,
   imports: [

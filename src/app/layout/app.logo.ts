@@ -1,9 +1,10 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 let uid = 0;
 
 /** Logo VAPG: ô vuông bo góc màu primary + chữ "V" vẽ bằng path (không phụ thuộc font). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-logo',
   standalone: true,
   host: { class: 'app-logo' },

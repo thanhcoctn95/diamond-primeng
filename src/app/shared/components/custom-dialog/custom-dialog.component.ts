@@ -5,8 +5,7 @@ import {
   EventEmitter,
   ContentChild,
   TemplateRef,
-  inject,
-} from '@angular/core';
+  inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroupDirective } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
@@ -14,6 +13,7 @@ import { CustomButtonComponent } from '../custom-button/custom-button.component'
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-dialog',
   standalone: true,
   imports: [CommonModule, DialogModule, CustomButtonComponent],

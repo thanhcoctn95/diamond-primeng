@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { MessageModule } from 'primeng/message';
 import { I18nService } from '@/shared/i18n/i18n.service';
 import { getValidationMessage } from '@/shared/validators/validation-messages';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-message-error-custom',
   standalone: true,
   imports: [CommonModule, MessageModule],

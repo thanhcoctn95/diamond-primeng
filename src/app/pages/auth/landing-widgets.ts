@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, inject, input, signal } from '@angular/core';
+import { Component, ViewEncapsulation, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
@@ -35,6 +35,7 @@ const NAV_ACTIVE = 'bg-surface-50 border-surface-200 dark:bg-surface-950 dark:bo
  * Màn hình < md: nút ☰ mở/đóng menu dọc (trượt max-height + mờ dần như Diamond).
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing-topbar',
   standalone: true,
   imports: [RouterLink, AppLogo],
@@ -124,6 +125,7 @@ export class LandingTopbar {
 
 /** Lưới ngang mờ phía sau hero (SVG gốc dùng làm mask, gradient theo theme). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-horizontal-grid',
   standalone: true,
   host: { style: 'display: contents' },
@@ -140,6 +142,7 @@ export class HorizontalGrid {
 
 /** Dải logo khách hàng chạy vô tận (2 bản sao nối đuôi, mờ 2 mép). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-customers-logo',
   standalone: true,
   encapsulation: ViewEncapsulation.None,
@@ -167,6 +170,7 @@ export class CustomersLogo {
 
 /** Một thẻ nhận xét khách hàng. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-testimonial-card',
   standalone: true,
   imports: [AvatarModule],
@@ -192,6 +196,7 @@ export class TestimonialCard {
 
 /** Khối "Customer Reviews": 3 cột (≥lg), lớp phủ gradient + nút "All Customers Reviews" ở đáy. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-testimonials',
   standalone: true,
   imports: [TestimonialCard],
@@ -261,6 +266,7 @@ export class Testimonials {
 
 /** Câu hỏi thường gặp (accordion, mục đầu mở sẵn, icon +/−). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing-faq',
   standalone: true,
   imports: [AccordionModule],
@@ -297,6 +303,7 @@ export class LandingFaq {
 
 /** Chân trang landing: logo + liên kết + mạng xã hội + bản quyền. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing-footer',
   standalone: true,
   imports: [RouterLink, AppLogo],
@@ -345,6 +352,7 @@ export class LandingFooter {
 
 /** Khối CTA "Now, It's Time to Take Action!" (nền hoạ tiết đường chéo + ảnh dashboard) — dùng ở landing, features, pricing. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-landing-cta',
   standalone: true,
   imports: [RouterLink, LazyImage],

@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ABOUT_US, TEAM, TEAM_SOCIALS } from '../../mock/pages/pages.mock';
 
 /** Pages / About Us (1:1 với Diamond): ảnh bìa hiện dần khi tải xong, đoạn giới thiệu, lưới thành viên (hover hiện lớp phủ). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-about-us',
   standalone: true,
   styles: [

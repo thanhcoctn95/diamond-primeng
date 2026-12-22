@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, model, output } from '@angular/core';
+import { Component, computed, effect, input, model, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DividerModule } from 'primeng/divider';
 import { DrawerModule } from 'primeng/drawer';
@@ -21,6 +21,7 @@ interface TaskForm {
 
 /** Drawer tạo / sửa task – như Diamond app-task-drawer. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-task-drawer',
   standalone: true,
   imports: [

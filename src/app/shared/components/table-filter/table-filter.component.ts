@@ -9,8 +9,7 @@ import {
   type OnDestroy,
   type OnInit,
   Output,
-  type SimpleChanges,
-} from '@angular/core';
+  type SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -40,6 +39,7 @@ const INSTANT_FILTER_TYPES = new Set([
 ]);
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-table-filter',
   standalone: true,
   imports: [

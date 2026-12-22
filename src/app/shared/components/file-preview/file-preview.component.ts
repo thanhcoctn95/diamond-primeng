@@ -9,8 +9,7 @@ import {
   type OnDestroy,
   Output,
   type SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+  ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { DialogModule } from 'primeng/dialog';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
@@ -29,6 +28,7 @@ import { I18nService } from '../../i18n/i18n.service';
  * />
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-file-preview',
   standalone: true,
   imports: [CommonModule, DialogModule, ProgressSpinnerModule],

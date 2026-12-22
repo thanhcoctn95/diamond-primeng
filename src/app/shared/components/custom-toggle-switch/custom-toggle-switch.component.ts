@@ -5,8 +5,7 @@ import {
   EventEmitter,
   forwardRef,
   Input,
-  Output,
-} from '@angular/core';
+  Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   type ControlValueAccessor,
   FormsModule,
@@ -16,6 +15,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-toggle-switch',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },

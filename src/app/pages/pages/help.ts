@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccordionModule } from 'primeng/accordion';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -8,6 +8,7 @@ import { HELP, HELP_FAQS, HELP_TOPICS } from '../../mock/pages/pages.mock';
 
 /** Pages / Help (1:1 với Diamond, "Diamond team" → "VAPG team"): tiêu đề + tìm kiếm, 6 chủ đề, accordion câu hỏi. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-help',
   standalone: true,
   imports: [FormsModule, AccordionModule, IconFieldModule, InputIconModule, InputTextModule],

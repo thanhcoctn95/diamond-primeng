@@ -1,4 +1,4 @@
-import { Component, HostListener, computed, effect, inject } from '@angular/core';
+import { Component, HostListener, computed, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -12,6 +12,7 @@ import { AppSearch } from './app.search';
 import { AppConfigurator } from './app.configurator';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-layout',
   standalone: true,
   imports: [RouterOutlet, AppSidebar, AppTopbar, AppBreadcrumb, AppFooter, AppRightMenu, AppSearch, AppConfigurator],

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -11,6 +11,7 @@ import { BlockViewer } from './block-viewer';
 
 /** Prime Blocks / Free Blocks (1:1 với Diamond): banner PrimeBlocks + 11 block, mỗi block có Preview / Code / Copy. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-free-blocks',
   standalone: true,
   styles: [`:host ::ng-deep .p-chip-label { font-size: 0.875rem; }`],

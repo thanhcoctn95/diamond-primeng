@@ -8,8 +8,7 @@ import {
   inject,
   input,
   signal,
-  viewChild,
-} from '@angular/core';
+  viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DrawerModule } from 'primeng/drawer';
@@ -27,6 +26,7 @@ export const AUTH_STYLE_URLS = ['./auth-theme.scss'];
  * Host là `display: contents` nên class định vị (absolute, top-…) đặt thẳng trên <img>.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-lazy-image',
   standalone: true,
   host: { style: 'display: contents' },
@@ -76,6 +76,7 @@ export class LazyImage implements AfterViewInit {
 
 /** Nút bánh răng cố định + drawer "Settings" rút gọn (Primary / Surface / Presets / Color Scheme) như Diamond ở trang full-page. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-auth-configurator',
   standalone: true,
   imports: [FormsModule, DrawerModule, SelectButtonModule],
@@ -154,6 +155,7 @@ export class AuthConfigurator {
 
 /** Icon Google (nhiều màu) cho nút đăng nhập mạng xã hội. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-google-icon',
   standalone: true,
   host: { style: 'display: contents' },
@@ -168,6 +170,7 @@ export class GoogleIcon {}
 
 /** Icon Apple (đổi màu theo theme). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-apple-icon',
   standalone: true,
   host: { style: 'display: contents' },
@@ -182,6 +185,7 @@ export class AppleIcon {}
  * cột trái = logo + tiêu đề + nội dung (ng-content) + bản quyền; cột phải (≥lg) = ảnh minh hoạ.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-auth-split',
   standalone: true,
   imports: [RouterLink, AppLogo, AuthConfigurator],

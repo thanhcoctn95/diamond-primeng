@@ -4,8 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
-  ChangeDetectorRef,
-} from '@angular/core';
+  ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import {
   ControlValueAccessor,
   NG_VALUE_ACCESSOR,
@@ -14,6 +13,7 @@ import {
 import { CheckboxModule } from 'primeng/checkbox';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-checkbox',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },

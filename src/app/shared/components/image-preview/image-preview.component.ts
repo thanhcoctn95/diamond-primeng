@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../i18n/i18n.service';
 
@@ -23,6 +23,7 @@ import { I18nService } from '../../i18n/i18n.service';
  *     (view)="open($event)" />
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-image-preview',
   standalone: true,
   imports: [CommonModule],
@@ -46,9 +47,9 @@ import { I18nService } from '../../i18n/i18n.service';
         [attr.role]="clickable ? 'button' : null"
         [attr.tabindex]="clickable ? 0 : null"
         [attr.aria-label]="clickable ? 'View image' : null"
-        (click)="clickable && onView($event)"
-        (keydown.enter)="clickable && onView($event)"
-        (keydown.space)="clickable && onViewKey($event)"
+        (click)="clickable ? onView($event) : null"
+        (keydown.enter)="clickable ? onView($event) : null"
+        (keydown.space)="clickable ? onViewKey($event) : null"
       >
         <img
           *ngIf="src"

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { CarouselComponent } from '../../shared/components/carousel/carousel.component';
 import { ImagePreviewComponent } from '../../shared/components/image-preview/image-preview.component';
@@ -6,6 +6,7 @@ import { ImageViewerComponent } from '../../shared/components/image-viewer/image
 import { CAROUSEL_TITLE, GALLERY_PHOTOS, IMAGE_DEMO, LAST_PLAYED } from '../../mock/uikit/media.mock';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-media',
   standalone: true,
   imports: [ButtonModule, CarouselComponent, ImagePreviewComponent, ImageViewerComponent],

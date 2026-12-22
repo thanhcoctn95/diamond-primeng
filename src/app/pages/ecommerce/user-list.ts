@@ -1,5 +1,5 @@
 import { DropdownOption } from '../../shared/models/dropdown';
-import { Component, TemplateRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, TemplateRef, computed, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmationService, MenuItem } from 'primeng/api';
@@ -25,6 +25,7 @@ import { CustomDropdownComponent } from '../../shared/components/custom-dropdown
 const toOptions = (values: readonly string[]): DropdownOption[] => values.map((v) => ({ label: v, value: v }));
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-user-list',
   standalone: true,
   imports: [

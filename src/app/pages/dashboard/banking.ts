@@ -1,4 +1,4 @@
-import { Component, computed, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, signal, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
@@ -24,6 +24,7 @@ import { CustomMeter, GaugeChart, MiniLineChart, MultiLineChart } from './dash-c
 const money = (v: number) => `$${v.toLocaleString('de-DE')}`;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-banking-dashboard',
   standalone: true,
   imports: [FormsModule, AvatarModule, ButtonModule, DividerModule, SelectModule, SelectButtonModule, CustomTableComponent, MiniLineChart, MultiLineChart, GaugeChart, CustomMeter],

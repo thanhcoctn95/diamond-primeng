@@ -10,8 +10,7 @@ import {
   forwardRef,
   OnChanges,
   SimpleChanges,
-  OnDestroy,
-} from '@angular/core';
+  OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
@@ -63,6 +62,7 @@ export interface FileUploadResult {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-file-upload',
   standalone: true,
   imports: [CommonModule, ButtonModule, FileUploadModule, MessageModule, ProgressBarModule, TooltipModule],

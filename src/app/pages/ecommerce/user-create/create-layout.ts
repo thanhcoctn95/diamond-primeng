@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -7,6 +7,7 @@ import { NotificationToastComponent } from '../../../shared/components/notificat
 
 /** Khung trang Create User: menu bước bên trái (xl) / thanh ngang (mobile) + router-outlet cho từng bước. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-create-layout',
   standalone: true,
   imports: [RouterOutlet, NotificationToastComponent],

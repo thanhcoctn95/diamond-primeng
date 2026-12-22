@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DrawerModule } from 'primeng/drawer';
 import { RadioButtonModule } from 'primeng/radiobutton';
@@ -7,6 +7,7 @@ import { LayoutService, PRESETS, PRIMARY_COLORS, SURFACES, type LayoutConfig, ty
 
 /** Panel "Settings" (nút bánh răng trên topbar) — giống configurator của Diamond. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-configurator',
   standalone: true,
   imports: [FormsModule, DrawerModule, RadioButtonModule, SelectButtonModule],

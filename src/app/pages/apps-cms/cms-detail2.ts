@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TagModule } from 'primeng/tag';
 import { CMS_ARTICLE, CMS_TOC, CMS_TOC_SCROLL_OFFSET, CMS_TOC_SPY_THRESHOLD, CMS_TOC_TITLE } from '../../mock/apps-cms/cms.mock';
 import { CmsArticle } from './cms-article';
@@ -7,6 +7,7 @@ type Scroller = HTMLElement | Window;
 
 /** Apps / CMS / Detail 2 — bài viết + mục lục "On this page" bám dính, tự đánh dấu mục đang đọc. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cms-detail2',
   standalone: true,
   imports: [TagModule, CmsArticle],

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
@@ -20,6 +20,7 @@ type Field =
   'email' | 'cardNumber' | 'expiryDate' | 'cvv' | 'cardholderName' | 'country';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-checkout-form',
   standalone: true,
   imports: [

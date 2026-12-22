@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, signal, viewChild, ViewEncapsulation } from '@angular/core';
+import { Component, computed, ElementRef, signal, viewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AccordionModule } from 'primeng/accordion';
@@ -29,6 +29,7 @@ import { RichEditorComponent } from '../../shared/components/rich-editor/rich-ed
 
 /** Apps / CMS / Edit — soạn bài: ảnh bìa, tiêu đề, trình soạn thảo, cột cài đặt xuất bản (drawer trên màn nhỏ). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cms-edit',
   standalone: true,
   encapsulation: ViewEncapsulation.None,

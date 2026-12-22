@@ -350,7 +350,7 @@
           ></i>
         </button>
       </td>
-      <td *ngIf="showSelection && plain" [style.width]="config.selectionWidth || '3rem'" (click)="rowClick.observed && $event.stopPropagation()">
+      <td *ngIf="showSelection && plain" [style.width]="config.selectionWidth || '3rem'" (click)="rowClick.observed ? $event.stopPropagation() : null">
         <p-tableCheckbox [value]="item" />
       </td>
       <td
@@ -376,7 +376,7 @@
           [attr.data-type]="col.type || 'text'"
           [ngClass]="col.cellClass"
           [class.cell-clickable]="col.onClick"
-          (click)="col.onClick && col.onClick(item, col)"
+          (click)="col.onClick ? col.onClick(item, col) : null"
         >
           <ng-container [ngSwitch]="col.type || 'text'">
             <span *ngSwitchCase="'text'" [ngClass]="col.textClass">{{ getCellValue(item, col) }}</span>
@@ -422,7 +422,7 @@
                     'object-fit': 'cover',
                   }
                 "
-                (click)="col.onImageClick && col.onImageClick(item)"
+                (click)="col.onImageClick ? col.onImageClick(item) : null"
               />
               <i
                 *ngIf="!getImageSrc(item, col) && !isImageLoading(item, col)"
@@ -464,7 +464,7 @@
           [attr.data-type]="col.type || 'text'"
           [ngClass]="col.cellClass"
           [class.cell-clickable]="col.onClick"
-          (click)="col.onClick && col.onClick(item, col)"
+          (click)="col.onClick ? col.onClick(item, col) : null"
         >
           <ng-container [ngSwitch]="col.type || 'text'">
             <span *ngSwitchCase="'text'" [ngClass]="col.textClass">{{ getCellValue(item, col) }}</span>
@@ -510,7 +510,7 @@
                     'object-fit': 'cover',
                   }
                 "
-                (click)="col.onImageClick && col.onImageClick(item)"
+                (click)="col.onImageClick ? col.onImageClick(item) : null"
               />
               <i
                 *ngIf="!getImageSrc(item, col) && !isImageLoading(item, col)"
@@ -542,7 +542,7 @@
           </ng-container>
         </td>
       </ng-container>
-      <td *ngIf="showActions && plain" [ngStyle]="config.actionsStyle" (click)="rowClick.observed && $event.stopPropagation()">
+      <td *ngIf="showActions && plain" [ngStyle]="config.actionsStyle" (click)="rowClick.observed ? $event.stopPropagation() : null">
         <div [class]="config.actionsClass ?? 'flex items-center gap-1'">
           <ng-container
             *ngTemplateOutlet="actionsTemplate; context: { $implicit: item }"

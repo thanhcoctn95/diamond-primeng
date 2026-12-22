@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfirmationService } from 'primeng/api';
@@ -18,6 +18,7 @@ import { TaskDrawer } from './task-drawer';
 
 /** Apps / Task List – 1:1 với Diamond (/apps/tasklist). */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-tasklist',
   standalone: true,
   imports: [

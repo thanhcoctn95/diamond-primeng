@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DrawerModule } from 'primeng/drawer';
 import { LayoutService } from '../../../layout/layout.service';
 import { I18nService } from '../../i18n/i18n.service';
@@ -24,6 +24,7 @@ const COL_SPAN_CLASSES: Record<number, string> = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-list-detail-layout',
   standalone: true,
   imports: [CommonModule, DrawerModule],

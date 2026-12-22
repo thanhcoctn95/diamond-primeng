@@ -1,9 +1,10 @@
-import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { CMS_POST_COLUMNS, CMS_SLIDE_INTERVAL, CMS_SLIDES } from '../../mock/apps-cms/cms.mock';
 
 /** Apps / CMS / List — slider hero tự chuyển (fade) + 3 cột bài viết. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cms-list',
   standalone: true,
   imports: [NgTemplateOutlet],

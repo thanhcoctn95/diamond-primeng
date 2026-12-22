@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ConfirmationService, MessageService, type ToastMessageOptions } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
@@ -29,6 +29,7 @@ import {
 type DrawerPosition = (typeof DRAWER_BUTTONS)[number]['position'];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uikit-overlay',
   standalone: true,
   imports: [

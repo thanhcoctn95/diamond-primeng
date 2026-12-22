@@ -5,8 +5,7 @@ import {
   QueryList,
   AfterContentInit,
   ViewChild,
-  TemplateRef,
-} from '@angular/core';
+  TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TabsModule } from 'primeng/tabs';
 
@@ -14,6 +13,7 @@ import { TabsModule } from 'primeng/tabs';
  * Tab Panel Component - Must be declared first to avoid forward reference error
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-common-tab-panel',
   standalone: true,
   template: `<ng-template #content><ng-content></ng-content></ng-template>`,
@@ -40,6 +40,7 @@ export class CommonTabPanelComponent {
  * </app-common-tabs>
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-common-tabs',
   standalone: true,
   imports: [CommonModule, TabsModule],

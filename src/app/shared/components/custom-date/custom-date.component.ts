@@ -5,8 +5,7 @@ import {
   inject,
   Input,
   Output,
-  ChangeDetectorRef,
-} from '@angular/core';
+  ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import {
   ControlValueAccessor,
   FormGroup,
@@ -18,6 +17,7 @@ import { MessageErrorCustomComponent } from '../message-error/message-error-cust
 import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-custom-date',
   // `id` là @Input cho ô nhập bên trong — gỡ khỏi host để không trùng id (label[for] trỏ đúng ô nhập).
   host: { '[attr.id]': 'null' },
