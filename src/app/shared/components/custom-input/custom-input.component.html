@@ -1,0 +1,222 @@
+<div [class]="rootClass">
+  <label *ngIf="label && !floatLabel" [for]="id" [class]="labelClasses">
+    {{ label }} <span *ngIf="required" class="text-red-500">*</span>
+  </label>
+
+  <div [class]="layout === 'horizontal' ? 'col-span-12 md:col-span-10' : 'contents'">
+    <!-- Float label (chỉ hỗ trợ text) -->
+    <p-floatlabel *ngIf="floatLabel" [variant]="floatLabelVariant" class="block w-full">
+      <input
+        pInputText
+        [class]="'w-full ' + inputClass"
+        [id]="id"
+        type="text"
+        [invalid]="invalid"
+        [attr.autocomplete]="autocomplete"
+        [attr.maxlength]="maxLength ?? null"
+        [disabled]="disabled"
+        [required]="required"
+        [value]="value ?? ''"
+        (input)="onInput($any($event.target).value)"
+        (keyup.enter)="enter.emit()"
+        (blur)="onBlur($event)"
+        (focus)="focus.emit($event)"
+      />
+      <label [for]="id">{{ label }}</label>
+    </p-floatlabel>
+
+    <p-iconfield
+      *ngIf="!floatLabel"
+      class="block w-full relative group"
+      [class.opacity-50]="disabled"
+    >
+      <p-inputicon *ngIf="icon && iconPosition === 'left'" [class]="icon"></p-inputicon>
+
+      <!-- Text -->
+      <input
+        *ngIf="resolvedType === 'text'"
+        pInputText
+        [class]="'w-full ' + inputClass"
+        [class.pr-9]="showClear"
+        [id]="id"
+        [type]="textInputType"
+        [invalid]="invalid"
+        [readonly]="readonly"
+        [placeholder]="placeholder"
+        [attr.autocomplete]="autocomplete"
+        [attr.inputmode]="inputMode || null"
+        [attr.maxlength]="maxLength ?? null"
+        [autofocus]="autofocus"
+        [disabled]="disabled"
+        [required]="required"
+        [value]="value ?? ''"
+        (input)="onInput($any($event.target).value)"
+        (keyup.enter)="enter.emit()"
+        (blur)="onBlur($event)"
+        (focus)="focus.emit($event)"
+        (keyup)="keyup.emit($event)"
+        (keydown)="keydown.emit($event)"
+        (mouseup)="mouseup.emit($event)"
+        (mousedown)="mousedown.emit($event)"
+        [attr.title]="null"
+      />
+      <button
+        *ngIf="resolvedType === 'text' && value && showClear"
+        type="button"
+        class="clear-btn absolute right-3 top-1/2 -translate-y-1/2 focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+        (click)="onInput('')"
+        [attr.title]="t('common.deleteTooltip')"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+
+      <!-- Number -->
+      <input
+        *ngIf="resolvedType === 'number'"
+        pInputText
+        [class]="'w-full ' + inputClass"
+        [class.pr-9]="showClear"
+        [id]="id"
+        type="number"
+        [invalid]="invalid"
+        [placeholder]="placeholder"
+        [attr.autocomplete]="autocomplete"
+        [attr.inputmode]="inputMode || null"
+        [attr.maxlength]="maxLength ?? null"
+        [autofocus]="autofocus"
+        [disabled]="disabled"
+        [required]="required"
+        [value]="value ?? ''"
+        (input)="onInput($any($event.target).value)"
+        (keyup.enter)="enter.emit()"
+        (blur)="onBlur($event)"
+        (focus)="focus.emit($event)"
+        (keyup)="keyup.emit($event)"
+        (keydown)="keydown.emit($event)"
+        (mouseup)="mouseup.emit($event)"
+        (mousedown)="mousedown.emit($event)"
+        [attr.title]="showTooltip ? value || null : null"
+      />
+      <button
+        *ngIf="resolvedType === 'number' && value && showClear"
+        type="button"
+        class="clear-btn absolute right-3 top-1/2 -translate-y-1/2 focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+        (click)="onInput('')"
+        [attr.title]="t('common.deleteTooltip')"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+
+      <!-- Textarea -->
+      <textarea
+        *ngIf="resolvedType === 'textarea'"
+        pTextarea
+        [class]="'block w-full ' + inputClass"
+        [class.pr-9]="showClear"
+        [id]="id"
+        [invalid]="invalid"
+        [rows]="rows"
+        [cols]="cols"
+        [placeholder]="placeholder"
+        [attr.autocomplete]="autocomplete"
+        [attr.maxlength]="maxLength ?? null"
+        [autofocus]="autofocus"
+        [disabled]="disabled"
+        [required]="required"
+        [autoResize]="autoResize"
+        (input)="onInput($any($event.target).value)"
+        (keyup.enter)="enter.emit()"
+        (blur)="onBlur($event)"
+        (focus)="focus.emit($event)"
+        (keyup)="keyup.emit($event)"
+        (keydown)="keydown.emit($event)"
+        (mouseup)="mouseup.emit($event)"
+        (mousedown)="mousedown.emit($event)"
+        [value]="value ?? ''"
+        [attr.title]="showTooltip ? value || null : null"
+      ></textarea>
+      <button
+        *ngIf="resolvedType === 'textarea' && value && showClear"
+        type="button"
+        class="clear-btn absolute right-3 top-2 focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+        (click)="onInput('')"
+        [attr.title]="t('common.deleteTooltip')"
+      >
+        <i class="pi pi-times text-xs"></i>
+      </button>
+
+      <!-- Password -->
+      <input
+        *ngIf="resolvedType === 'password'"
+        pInputText
+        [class]="'w-full ' + inputClass"
+        [class.password-input]="showClear"
+        [id]="id"
+        [type]="showPassword ? 'text' : 'password'"
+        [invalid]="invalid"
+        [placeholder]="placeholder"
+        [attr.autocomplete]="autocomplete"
+        [attr.inputmode]="inputMode || null"
+        [attr.maxlength]="maxLength ?? null"
+        [autofocus]="autofocus"
+        [disabled]="disabled"
+        [required]="required"
+        [value]="value ?? ''"
+        (input)="onInput($any($event.target).value)"
+        (keyup.enter)="enter.emit()"
+        (blur)="onBlur($event)"
+        (focus)="focus.emit($event)"
+        (keyup)="keyup.emit($event)"
+        (keydown)="keydown.emit($event)"
+        (mouseup)="mouseup.emit($event)"
+        (mousedown)="mousedown.emit($event)"
+      />
+      <button
+        *ngIf="resolvedType === 'password' && value && showClear"
+        type="button"
+        class="clear-btn password-clear-btn focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+        (click)="onInput('')"
+        [attr.title]="t('common.deleteTooltip')"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+      <button
+        *ngIf="resolvedType === 'password' && showClear"
+        type="button"
+        class="eye-btn password-eye-btn focus:outline-none"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        (click)="togglePasswordVisibility()"
+      >
+        <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+      </button>
+      <!-- Kiểu Diamond/PrimeNG (không nút xoá): icon mắt là p-inputicon bên phải -->
+      <p-inputicon
+        *ngIf="resolvedType === 'password' && !showClear"
+        class="cursor-pointer"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="showPassword"
+        (click)="togglePasswordVisibility()"
+        (keydown.enter)="togglePasswordVisibility()"
+        (keydown.space)="$event.preventDefault(); togglePasswordVisibility()"
+      ><i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'"></i></p-inputicon>
+
+      <p-inputicon
+        *ngIf="icon && iconPosition === 'right' && resolvedType !== 'password'"
+        [class]="icon + ' input-default-icon'"
+      ></p-inputicon>
+    </p-iconfield>
+  </div>
+
+  <small *ngIf="helpText" [class]="layout === 'horizontal' ? 'col-span-12 md:col-start-3 md:col-span-10' : ''">{{ helpText }}</small>
+  <small *ngIf="!form && invalid && errorText" [class]="errorClass">{{
+    errorText
+  }}</small>
+  <app-message-error-custom
+    *ngIf="form && controlName"
+    [form]="form"
+    [controlName]="controlName"
+    [label]="label"
+  ></app-message-error-custom>
+</div>

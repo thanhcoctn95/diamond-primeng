@@ -1,0 +1,64 @@
+.dialog-content {
+    padding: 1.5rem;
+
+    .dialog-icon-container {
+        i {
+            animation: fadeInScale 0.3s ease-in-out;
+        }
+    }
+
+    .dialog-title {
+        h3 {
+            color: var(--text-color);
+        }
+    }
+
+    .dialog-message {
+        p {
+            line-height: 1.6;
+        }
+    }
+
+    .dialog-buttons {
+        flex-wrap: wrap;
+
+        ::ng-deep p-button {
+            button {
+                min-width: 100px;
+            }
+        }
+    }
+
+    .dialog-input {
+        textarea {
+            resize: vertical;
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            background: var(--surface-ground);
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+                border-color: var(--p-primary-500);
+                box-shadow: 0 0 0 1px var(--p-primary-200);
+            }
+
+            &.border-red-500:focus {
+                box-shadow: 0 0 0 1px var(--p-red-200);
+            }
+        }
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,20 @@
+.custom-radio-group-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-options-container {
+    &.layout-horizontal {
+        display: flex;
+        /* tránh bị rule toàn cục .layout-horizontal (menu ngang) ép thành cột */
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    &.layout-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

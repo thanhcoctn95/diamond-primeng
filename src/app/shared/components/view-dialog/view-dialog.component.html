@@ -1,0 +1,93 @@
+<div class="view-dialog-wrapper">
+  <!-- Scrollable Content -->
+  <div class="view-dialog-content">
+    <ng-container *ngFor="let panel of panels; let isFirst = first">
+      <app-custom-panel
+        *ngIf="shouldShowPanel(panel)"
+        [headerIcon]="panel.icon"
+        [headerTitle]="panel.title"
+        [toggleable]="panel.toggleable !== false"
+        [collapsed]="panel.collapsed || false"
+        [styleClass]="isFirst ? 'view-panel' : 'view-panel mt-4'"
+      >
+        <div class="grid grid-cols-2 gap-3">
+          <ng-container *ngFor="let field of panel.fields">
+            <div
+              *ngIf="shouldShowField(field)"
+              class="field-container"
+              [ngClass]="getFieldClass(field)"
+            >
+              <label class="field-label">{{ field.label }}:</label>
+
+              <!-- Text type -->
+              <div
+                *ngIf="!field.type || field.type === 'text'"
+                class="field-value"
+                [ngClass]="field.valueClass"
+              >
+                {{ getDisplayValue(field) }}
+              </div>
+
+              <!-- Tag type -->
+              <div *ngIf="field.type === 'tag'" class="field-value-tag mt-1">
+                <p-tag
+                  [value]="getDisplayValue(field)"
+                  [severity]="getTagSeverity(field)"
+                ></p-tag>
+              </div>
+
+              <!-- Date type -->
+              <div
+                *ngIf="field.type === 'date'"
+                class="field-value"
+                [ngClass]="field.valueClass"
+              >
+                {{ getDisplayValue(field) }}
+              </div>
+
+              <!-- Code type with copy button -->
+              <div *ngIf="field.type === 'code'" class="field-code-wrapper">
+                <pre class="field-code" [ngClass]="getCodeClass(field)">{{
+                  getDisplayValue(field)
+                }}</pre>
+                <button
+                  type="button"
+                  class="field-code-copy"
+                  (click)="copyToClipboard(field)"
+                  [title]="t('common.copy')"
+                  [pTooltip]="t('common.copy')"
+                  tooltipPosition="left"
+                >
+                  <i [class]="getCopyIcon(field)"></i>
+                </button>
+              </div>
+
+              <!-- HTML type -->
+              <div
+                *ngIf="field.type === 'html'"
+                class="field-value"
+                [ngClass]="field.valueClass"
+                [innerHTML]="getDisplayValue(field)"
+              ></div>
+            </div>
+          </ng-container>
+        </div>
+      </app-custom-panel>
+    </ng-container>
+  </div>
+
+  <!-- Fixed Footer -->
+  <div class="view-dialog-footer">
+    <app-custom-button
+      *ngFor="let button of buttons; let i = index"
+      [label]="button.label"
+      [icon]="button.icon || ''"
+      [severity]="button.severity"
+      [text]="button.text || false"
+      [outlined]="button.outlined || false"
+      [disabled]="button.disabled || isButtonLoading(i)"
+      [loading]="isButtonLoading(i)"
+      (clicked)="onButtonClick(button, i)"
+    />
+  </div>
+</div>

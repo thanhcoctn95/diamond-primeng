@@ -1,0 +1,16 @@
+// Custom dialog styles
+
+// Full screen dialog
+:host ::ng-deep .fullscreen-dialog {
+    // Remove border radius for full screen
+    .p-dialog {
+        border-radius: 0;
+        max-height: 100vh !important;
+    }
+
+    // Ensure dialog takes full viewport
+    .p-dialog-content {
+        flex: 1;
+        overflow: auto;
+    }
+}

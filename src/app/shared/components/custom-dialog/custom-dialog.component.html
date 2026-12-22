@@ -1,0 +1,47 @@
+<p-dialog
+  [(visible)]="visible"
+  [header]="header"
+  [style]="dialogStyle"
+  [contentStyle]="contentStyle"
+  [modal]="modal"
+  [closable]="closable"
+  [draggable]="draggable && !fullScreen"
+  [resizable]="resizable && !fullScreen"
+  [maximizable]="maximizable && !fullScreen"
+  [styleClass]="(fullScreen ? 'fullscreen-dialog ' : '') + styleClass"
+  [showHeader]="showHeader"
+  [dismissableMask]="dismissableMask"
+  [contentStyleClass]="contentStyleClass"
+  (onHide)="onHide()"
+  (onShow)="show.emit()"
+>
+  <ng-template #content>
+    <ng-content></ng-content>
+  </ng-template>
+
+  <ng-template #footer *ngIf="showFooter">
+    <!-- Custom Footer -->
+    <ng-container *ngIf="hasCustomFooter">
+      <ng-container *ngTemplateOutlet="footerTemplate"></ng-container>
+    </ng-container>
+
+    <!-- Default Footer -->
+    <div *ngIf="!hasCustomFooter" class="flex justify-end gap-2">
+      <app-custom-button
+        *ngIf="!hideCancelButton"
+        [label]="cancelLabel"
+        [icon]="cancelIcon"
+        [text]="true"
+        (clicked)="onCancel()"
+      />
+      <app-custom-button
+        *ngIf="!hideSaveButton"
+        [label]="saveLabel"
+        [icon]="saveIcon"
+        [disabled]="isSaveDisabled"
+        [loading]="saveLoading"
+        (clicked)="onSave()"
+      />
+    </div>
+  </ng-template>
+</p-dialog>

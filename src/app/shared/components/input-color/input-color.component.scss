@@ -1,0 +1,172 @@
+/* InputColor – kích thước/hiệu ứng đo theo Diamond (PrimeNG 22), dùng token PrimeNG 21 */
+:host,
+.p-inputcolor-panel {
+  --ic-swatch-size: 2.625rem;
+  --ic-radius: var(--p-inputtext-border-radius, 6px);
+  --ic-border-color: var(--p-content-border-color);
+  --ic-grid-color: var(--p-surface-100);
+  --ic-grid-background: #ffffff;
+  --ic-grid-tile: 0.625rem;
+  --ic-handle-size: 1.125rem;
+  --ic-handle-border: 3px;
+  --ic-handle-shadow: 0px 0.5px 0px 0px rgba(0, 0, 0, 0.08), 0px 1px 1px 0px rgba(0, 0, 0, 0.14);
+}
+
+:host {
+  display: block;
+}
+
+:host(.p-disabled) {
+  opacity: var(--p-disabled-opacity, 0.6);
+}
+
+.p-inputcolor-swatch {
+  display: block;
+  position: relative;
+  width: var(--ic-swatch-size);
+  height: var(--ic-swatch-size);
+  border-radius: var(--ic-radius);
+  border: 0 none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline-color: transparent;
+  transition: outline-color 0.2s, box-shadow 0.2s;
+}
+
+.p-inputcolor-swatch:focus-visible {
+  outline: var(--p-focus-ring-width, 1px) var(--p-focus-ring-style, solid) var(--p-focus-ring-color);
+  outline-offset: var(--p-focus-ring-offset, 2px);
+}
+
+.p-inputcolor-swatch:disabled {
+  cursor: default;
+}
+
+.p-inputcolor-swatch-background,
+.p-inputcolor-transparency-grid {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.p-inputcolor-swatch-background {
+  z-index: 0;
+  forced-color-adjust: none;
+  background: var(--px-swatch-background);
+  box-shadow: inset 0 0 0 1px var(--ic-border-color);
+}
+
+/* Lưới ô vuông cho phần trong suốt */
+.p-inputcolor-transparency-grid {
+  z-index: 0;
+  background-color: var(--ic-grid-background);
+  background-image: conic-gradient(
+    var(--ic-grid-color) 0 25%,
+    transparent 0 50%,
+    var(--ic-grid-color) 0 75%,
+    transparent 0
+  );
+  background-size: var(--ic-grid-tile) var(--ic-grid-tile);
+}
+
+/* ---- Nội dung popover (template nằm trong component nên style vẫn áp dụng) ---- */
+.p-inputcolor-panel {
+  width: 18rem; /* w-72 */
+  padding: 0.75rem; /* p-3 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* space-y-3 */
+}
+
+.p-inputcolor-area {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  touch-action: none;
+  forced-color-adjust: none;
+  border-radius: var(--ic-radius);
+  cursor: crosshair;
+}
+
+.p-inputcolor-area-background {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--px-area-gradient);
+  box-shadow: inset 0 0 0 1px var(--ic-border-color);
+}
+
+.p-inputcolor-area-handle,
+.p-inputcolor-slider-handle {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  border-radius: 999px;
+  width: var(--ic-handle-size);
+  height: var(--ic-handle-size);
+  border: var(--ic-handle-border) solid #ffffff;
+  box-shadow: var(--ic-handle-shadow);
+  transition: border 0.2s ease-in-out;
+}
+
+.p-inputcolor-area-handle {
+  transform: translate(-50%, -50%);
+  background: var(--px-handle-background);
+}
+
+.p-inputcolor-slider-handle {
+  top: 0;
+  translate: -50%;
+  background: var(--px-slider-handle-background);
+}
+
+.p-inputcolor-area-handle:focus-visible,
+.p-inputcolor-slider-handle:focus-visible {
+  border: 2px solid #ffffff;
+  outline: 2px solid rgba(255, 255, 255, 0.3);
+  outline-offset: 2px;
+}
+
+.p-inputcolor-slider {
+  display: block;
+  position: relative;
+  height: 1.125rem;
+  touch-action: pan-x;
+  forced-color-adjust: none;
+  border-radius: var(--ic-radius);
+  cursor: pointer;
+}
+
+.p-inputcolor-slider-track {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--px-slider-background);
+  box-shadow: inset 0 0 0 1px var(--ic-border-color);
+}
+
+.p-inputcolor-hue-track {
+  --px-slider-background: linear-gradient(
+    to right,
+    rgb(255, 0, 0) 0%,
+    rgb(255, 255, 0) 17%,
+    rgb(0, 255, 0) 33%,
+    rgb(0, 255, 255) 50%,
+    rgb(0, 0, 255) 67%,
+    rgb(255, 0, 255) 83%,
+    rgb(255, 0, 0) 100%
+  );
+}

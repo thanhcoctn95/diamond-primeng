@@ -1,0 +1,183 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    HRM MONO FRONTEND - QUICK SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 PROJECT LOCATION
+   /Users/thanhtq/Documents/project/app-script/emb/hrm-system/hrm-mono/hrm-mono-frontend
+
+🏗️  TECH STACK
+   • Framework:    Angular 20 (standalone components, no NgModules)
+   • Language:     TypeScript 5.8.3 (strict mode)
+   • UI Library:   PrimeNG v20 + PrimeIcons v7 + PrimeUX v1.2.1
+   • CSS:          Tailwind CSS v4.1.11 + tailwindcss-primeui v0.6.1
+   • HTTP:         Axios v1.11.0 (custom wrapper with auto token refresh)
+   • Real-time:    WebSocket via @stomp/stompjs v7.3.0
+   • State:        RxJS v7.8.2 (observables + BehaviorSubject)
+   • Charts:       chart.js v4.4.2
+   • Docs:         PDF (pdfjs-dist), Excel (xlsx), Word (docx-preview)
+
+🎯 KEY FEATURES
+   ✓ 11 Page modules (branches, employees, departments, etc.)
+   ✓ 26 Reusable shared UI components
+   ✓ 14 API services (CRUD + auth + real-time)
+   ✓ JWT token management with auto-refresh
+   ✓ Real-time chat with WebSocket
+   ✓ Role-based access control (RBAC)
+   ✓ Document management system
+   ✓ Audit logging
+   ✓ Dark mode support
+   ✓ Responsive UI (Tailwind + PrimeNG)
+
+📄 PAGES & ROUTES (11 main pages)
+   ✓ /pages/branches          → Company branch management
+   ✓ /pages/employees         → Employee directory & CRUD
+   ✓ /pages/departments       → Department organization
+   ✓ /pages/positions         → Job positions
+   ✓ /pages/roles             → Role & permission management (RBAC)
+   ✓ /pages/categories        → Document category management
+   ✓ /pages/documents         → Document upload/download/preview
+   ✓ /pages/chat              → Real-time chat (WebSocket)
+   ✓ /pages/tasks             → Task assignment & tracking
+   ✓ /pages/notifications     → System notifications
+   ✓ /pages/audit-logs        → Audit trail
+   ✓ /auth/login              → Authentication
+   ✓ /                        → Protected root (redirects to /pages/branches)
+
+🔐 AUTHENTICATION FLOW
+   • JWT-based token management (access + refresh tokens)
+   • Tokens stored in localStorage
+   • Axios interceptor auto-injects tokens
+   • Auto-refresh on 401 with request queuing
+   • AuthGuard protects all main routes
+   • Permission system via localStorage array
+
+🛠️  CORE SERVICES
+   • AuthService           → Login, logout, token refresh, permissions
+   • BranchService         → Branch CRUD
+   • EmployeeService       → Employee management
+   • DepartmentService     → Department CRUD
+   • PositionService       → Position management
+   • RoleService           → Role/permission management
+   • CategoryService       → Category CRUD
+   • DocumentService       → Document upload/download
+   • ChatService           → Chat API + WebSocket
+   • NotificationService   → Notifications
+   • AuditLogService       → System logs
+   • FileService           → File upload/download
+   • WebSocketService      → WebSocket connection
+   • TokenRefreshService   → Token auto-refresh logic
+   • BaseService           → Base class with URL param builder
+
+🎨 SHARED COMPONENTS (26 reusable)
+   
+   Form Controls:
+   • CustomInputComponent, CustomDropdownComponent, CustomCheckboxComponent
+   • CustomRadioGroupComponent, CustomToggleSwitchComponent
+   • CustomDateComponent, CustomNumberInputComponent, CustomButtonComponent
+   
+   Data Display:
+   • CustomTableComponent (with sorting, pagination, filters)
+   • TableFilterComponent, CustomTreeComponent, CustomTreeSelectComponent
+   
+   File/Image:
+   • CustomFileUploadComponent, MultiImageUploadComponent
+   • AvatarUploadComponent, ImagePreviewComponent, ImageViewerComponent
+   • FilePreviewComponent (PDF/DOCX/etc)
+   
+   Dialogs/Modals:
+   • CommonDialogComponent, CustomDialogComponent, ViewDialogComponent
+   • MessageErrorComponent, NotificationToastComponent
+   
+   Layout:
+   • CommonTabsComponent, CustomPanelComponent
+   • ListDetailLayoutComponent (master-detail pattern)
+
+📦 ENVIRONMENT CONFIGURATION
+   Development:     http://localhost:8080/api/v1
+   Production:      {hosting-origin}/api/v1 (relative URL)
+
+📝 NPM SCRIPTS
+   npm start        → ng serve --port 4300 (dev server)
+   npm run build    → ng build (production build)
+   npm run watch    → ng build --watch --configuration development
+   npm run test     → ng test (run Karma tests)
+   npm run format   → prettier --write ... (code formatting)
+
+📊 ARCHITECTURE PATTERNS
+   ✓ Standalone components (Angular 20)
+   ✓ Lazy loading (pages & auth routes)
+   ✓ Reactive forms (TypeScript-first)
+   ✓ Observable patterns (RxJS)
+   ✓ Service layer (injectable services)
+   ✓ Component reusability (26 shared components)
+   ✓ Interceptor pattern (Axios)
+   ✓ Guard pattern (route protection)
+   ✓ Breadcrumb tracking
+   ✓ Dynamic dialog rendering
+
+🔧 BUILD & DEPLOYMENT
+   • Output:        dist/hrm-mono-frontend/
+   • Build:         ng build
+   • Dockerfile:    ✓ (containerized)
+   • nginx.conf:    ✓ (reverse proxy)
+   • Deploy:        Static files + Nginx/Apache/CDN
+
+📈 STATISTICS
+   • Page Components:           11
+   • Shared UI Components:      26
+   • API Services:              14
+   • Total Services:            19 (including utility)
+   • Routes:                    13+
+   • Layout Components:         10
+   • Type Definitions (models): 18
+   • Production Dependencies:   13
+   • Dev Dependencies:          9
+   • Total Files in src/app:    ~80+
+
+🌐 REAL-TIME FEATURES
+   • WebSocket support via @stomp/stompjs
+   • Real-time chat (ChatComponent)
+   • Live notifications
+   • System event broadcasting
+
+📋 KEY FILES TO KNOW
+   
+   Core Routing:
+   • src/app.routes.ts                    → Root routing
+   • src/app/pages/pages.routes.ts        → Pages routing
+   • src/app/pages/auth/auth.routes.ts    → Auth routing
+   
+   Configuration:
+   • src/app/config/auth.config.ts        → Auth endpoints & storage keys
+   • src/app.config.ts                    → Application bootstrap
+   • src/environments/environment.ts      → Dev config
+   • src/environments/environment.prod.ts → Production config
+   • angular.json                         → Angular build config
+   • package.json                         → Dependencies
+   
+   Core Services:
+   • src/app/services/auth.service.ts     → Authentication
+   • src/app/shared/http/axios-client.ts  → HTTP client setup
+   • src/app/shared/services/base.service.ts → Base service class
+   
+   Security:
+   • src/app/guards/auth.guard.ts         → Route protection
+   • src/app/config/auth.config.ts        → Auth configuration
+
+✨ HIGHLIGHTS
+   ✓ Production-ready (Angular 20, latest dependencies)
+   ✓ Fully typed TypeScript with strict mode
+   ✓ Comprehensive UI component library (26 components)
+   ✓ Robust auth system with auto-refresh
+   ✓ Real-time capabilities (WebSocket + chat)
+   ✓ Responsive design (Tailwind + PrimeNG)
+   ✓ Dark mode support
+   ✓ Document management (PDF, Excel, Word preview)
+   ✓ Containerized (Docker support)
+   ✓ Clean architecture (service + component separation)
+   ✓ Lazy loading for performance
+   ✓ Comprehensive error handling
+
+═══════════════════════════════════════════════════════════════════════════════
+Generated: 2025-04-14 | Framework: Angular 20 | Status: Production-Ready
+═══════════════════════════════════════════════════════════════════════════════

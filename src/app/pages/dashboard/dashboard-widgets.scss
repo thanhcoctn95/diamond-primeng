@@ -1,0 +1,46 @@
+/* Style dùng chung cho Banking / Marketing dashboard (theo các widget của Diamond). */
+
+:host ::ng-deep {
+  .p-datatable .p-datatable-thead > tr > th {
+    background: transparent;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .p-datatable .p-datatable-tbody > tr {
+    background: transparent;
+  }
+
+  .p-datatable .p-datatable-tbody > tr.p-datatable-row-selected > td,
+  .p-datatable .p-datatable-tbody > tr:has(+ .p-datatable-row-selected) > td {
+    border-bottom-color: var(--p-datatable-body-cell-border-color);
+  }
+
+  .p-datatable .p-paginator {
+    background: transparent;
+  }
+
+  .p-datatable .p-tag-label {
+    line-height: normal;
+  }
+
+  .dash-outline-btn.p-button {
+    border-radius: 0.5rem;
+    color: var(--p-surface-950);
+  }
+
+  .p-selectbutton .p-togglebutton {
+    font-weight: 500;
+  }
+}
+
+:host-context(.app-dark) ::ng-deep .dash-outline-btn.p-button {
+  color: var(--p-surface-0);
+}
+
+/* Overlay của p-select gắn vào body → cần selector toàn cục */
+::ng-deep .dash-select-panel .p-select-option {
+  padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}

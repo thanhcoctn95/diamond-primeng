@@ -1,0 +1,77 @@
+/* InputTags – đo theo Diamond (PrimeNG 22): dùng token inputtext/chip của PrimeNG 21 */
+:host {
+  --it-padding-x: var(--p-inputtext-padding-x, 0.75rem);
+  --it-padding-y: var(--p-inputtext-padding-y, 0.5rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  position: relative;
+  padding-block: calc(var(--it-padding-y) / 2);
+  padding-inline: var(--it-padding-x);
+  gap: calc(var(--it-padding-y) / 2);
+  color: var(--p-inputtext-color);
+  background: var(--p-inputtext-background);
+  border: 1px solid var(--p-inputtext-border-color);
+  border-radius: var(--p-inputtext-border-radius);
+  box-shadow: var(--p-inputtext-shadow);
+  cursor: text;
+  transition:
+    background var(--p-inputtext-transition-duration, 0.2s),
+    color var(--p-inputtext-transition-duration, 0.2s),
+    border-color var(--p-inputtext-transition-duration, 0.2s),
+    outline-color var(--p-inputtext-transition-duration, 0.2s),
+    box-shadow var(--p-inputtext-transition-duration, 0.2s);
+}
+
+:host(:not(.p-disabled):hover) {
+  border-color: var(--p-inputtext-hover-border-color);
+}
+
+/* Diamond: focus chỉ đổi màu viền, không có vòng focus */
+:host(.p-focus:not(.p-disabled)) {
+  border-color: var(--p-inputtext-focus-border-color);
+}
+
+:host(.p-invalid) {
+  border-color: var(--p-inputtext-invalid-border-color);
+}
+
+:host(.p-disabled) {
+  background: var(--p-inputtext-disabled-background);
+  color: var(--p-inputtext-disabled-color);
+  cursor: default;
+}
+
+:host(.p-inputtags-fluid) {
+  width: 100%;
+}
+
+:host ::ng-deep {
+  .p-inputtags-item.p-chip {
+    border-radius: var(--p-inputtext-border-radius);
+  }
+
+  .p-inputtags-item .p-chip-label {
+    line-height: 1;
+  }
+
+  p-autocomplete {
+    flex: 1 1 auto;
+    min-width: 10rem;
+  }
+
+  p-autocomplete .p-autocomplete-input,
+  p-autocomplete .p-inputtags-input {
+    border: 0 none;
+    background: transparent;
+    box-shadow: none;
+    padding: calc(var(--it-padding-y) / 2) 0;
+    width: 100%;
+  }
+
+  p-autocomplete .p-autocomplete-input:enabled:focus {
+    outline: 0 none;
+    box-shadow: none;
+  }
+}

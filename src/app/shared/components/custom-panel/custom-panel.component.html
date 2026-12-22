@@ -1,0 +1,51 @@
+<p-panel
+  [header]="header"
+  [toggleable]="toggleable"
+  [(collapsed)]="collapsed"
+  [styleClass]="styleClass"
+  (onAfterToggle)="onToggle($event)"
+>
+  <!-- Auto Header with Icon + Title + Actions -->
+  <ng-template pTemplate="header" *ngIf="hasAutoHeader">
+    <div class="flex justify-between items-center w-full">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <i *ngIf="headerIcon" [class]="headerIcon" class="text-xs"></i>
+          <span
+            class="text-surface-900 dark:text-surface-0 text-sm font-semibold"
+            >{{ headerTitle }}</span
+          >
+        </div>
+        <span *ngIf="headerSubtitle" class="text-xs opacity-60 mt-0.5 ml-5">{{
+          headerSubtitle
+        }}</span>
+      </div>
+      <ng-container *ngTemplateOutlet="headerActionsTemplate"></ng-container>
+    </div>
+  </ng-template>
+
+  <!-- Custom Header Template -->
+  <ng-template pTemplate="header" *ngIf="!hasAutoHeader && showHeader">
+    <ng-content select="[header]"></ng-content>
+  </ng-template>
+
+  <!-- Header actions (buttons placed before the toggle button) -->
+  <ng-template pTemplate="icons" *ngIf="iconsTemplate">
+    <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+  </ng-template>
+
+  <!-- Custom toggle icon; context: $implicit = collapsed -->
+  <ng-template pTemplate="headericons" let-collapsed *ngIf="toggleIconTemplate">
+    <ng-container
+      *ngTemplateOutlet="toggleIconTemplate; context: { $implicit: collapsed }"
+    ></ng-container>
+  </ng-template>
+
+  <!-- Panel Content -->
+  <ng-content></ng-content>
+
+  <!-- Footer Template (optional) -->
+  <ng-template pTemplate="footer" *ngIf="showFooter">
+    <ng-content select="[footer]"></ng-content>
+  </ng-template>
+</p-panel>

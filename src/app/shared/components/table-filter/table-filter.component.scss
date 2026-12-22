@@ -1,0 +1,46 @@
+.table-filter-container {
+    .filter-fields {
+        .filter-field {
+            label {
+                font-weight: 600;
+                color: var(--text-color);
+                font-size: 0.875rem;
+            }
+        }
+    }
+
+    .filter-controls-top,
+    .filter-controls-bottom {
+        app-custom-button {
+            ::ng-deep button {
+                min-width: 100px;
+
+                &:not(.p-button-label) {
+                    min-width: auto;
+                }
+            }
+        }
+    }
+
+    .filter-controls-bottom {
+        // No additional styles needed, spacing handled by Tailwind mt-4
+    }
+}
+
+/* Horizontal filter: force alignment for all filter controls */
+:host ::ng-deep .filter-field {
+    /* Hide error messages in filter context — they cause gap misalignment */
+    app-custom-input {
+        app-message-error-custom,
+        small.text-red-500 {
+            display: none;
+        }
+    }
+
+    .p-inputtext,
+    .p-select,
+    .p-multiselect {
+        height: 2.5rem;
+        box-sizing: border-box;
+    }
+}

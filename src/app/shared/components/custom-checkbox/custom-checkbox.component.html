@@ -1,0 +1,18 @@
+<div [class]="wrapperClass">
+  <p-checkbox
+    [inputId]="id"
+    [binary]="binary"
+    [value]="checkboxValue"
+    [disabled]="disabled"
+    [(ngModel)]="value"
+    (blur)="onTouched()"
+  >
+  </p-checkbox>
+  <label
+    *ngIf="label"
+    [for]="id"
+    [attr.title]="tooltip || undefined"
+    [class]="labelClass"
+    >{{ label }}</label
+  >
+</div>

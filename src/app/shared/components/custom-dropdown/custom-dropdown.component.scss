@@ -1,0 +1,93 @@
+// PrimeNG Select/MultiSelect: always show caret; when has value and hover/focus, show clear X and hide caret.
+// Use theme variables for colors and ensure empty state does not hide caret.
+
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-multiselect {
+  position: relative;
+
+  .p-select-label,
+  .p-multiselect-label {
+    padding-right: 2.5rem;
+  }
+
+  .p-select-clear-icon,
+  .p-multiselect-clear-icon {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+    color: var(--p-text-color-secondary, #6b7280);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, color 0.2s ease, visibility 0.2s ease;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .p-select-dropdown,
+  .p-multiselect-dropdown {
+    transition: opacity 0.2s ease;
+  }
+
+  /* Add comfortable padding for filter headers */
+  .p-select-panel .p-select-header,
+  .p-multiselect-panel .p-multiselect-header {
+    padding: 0.5rem 0.75rem;
+  }
+  .p-select-panel .p-select-header .p-select-filter-container .p-inputtext,
+  .p-multiselect-panel .p-multiselect-header .p-multiselect-filter-container .p-inputtext {
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+  }
+
+  /* Single Select: explicit empty/filled via styleClass binding */
+  &.cd-empty:hover .p-select-dropdown,
+  &.cd-empty.p-focus .p-select-dropdown {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  &.cd-empty:hover .p-select-clear-icon,
+  &.cd-empty.p-focus .p-select-clear-icon {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  &.cd-filled:hover .p-select-clear-icon,
+  &.cd-filled.p-focus .p-select-clear-icon {
+    opacity: 1;
+    visibility: visible;
+    color: var(--p-text-color, #111827);
+    pointer-events: auto;
+  }
+  &.cd-filled:hover .p-select-dropdown,
+  &.cd-filled.p-focus .p-select-dropdown {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* MultiSelect: still rely on filled token classes */
+  &.p-inputwrapper-filled:hover .p-multiselect-clear-icon,
+  &.p-inputwrapper-filled.p-focus .p-multiselect-clear-icon,
+  &:hover:has(.p-multiselect-token) .p-multiselect-clear-icon,
+  &.p-focus:has(.p-multiselect-token) .p-multiselect-clear-icon {
+    opacity: 1;
+    visibility: visible;
+    color: var(--p-text-color, #111827);
+    pointer-events: auto;
+  }
+  &.p-inputwrapper-filled:hover .p-multiselect-dropdown,
+  &.p-inputwrapper-filled.p-focus .p-multiselect-dropdown,
+  &:hover:has(.p-multiselect-token) .p-multiselect-dropdown,
+  &.p-focus:has(.p-multiselect-token) .p-multiselect-dropdown {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Panel nằm ở body nên cần selector toàn cục; giới hạn bằng class riêng của panel */
+::ng-deep .p-select-overlay.cd-checkmark-right .p-select-option {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}

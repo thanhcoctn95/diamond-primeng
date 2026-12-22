@@ -1,0 +1,59 @@
+:host {
+    ::ng-deep {
+        .p-datepicker {
+            width: 100%;
+
+            input {
+                width: 100%;
+                padding-right: 2.25rem; /* space for trailing icon */
+            }
+        }
+    }
+}
+
+/* Default calendar icon (always visible unless we have a value and hover/focus) */
+.date-default-icon {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--p-text-color-secondary, #6b7280);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+/* Clear icon follows theme surface/text variables; hidden by default */
+.date-clear-btn {
+    color: var(--p-text-color-secondary, #6b7280);
+    opacity: 0;
+    visibility: hidden;
+    transition: color 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+}
+.date-clear-btn:hover,
+.date-clear-btn:focus-visible {
+    color: var(--p-text-color, #111827);
+}
+
+/* Only when there is a value (i.e., clear button exists), swap icons on hover/focus */
+:host .date-wrapper:hover:has(.date-clear-btn) .date-clear-btn,
+:host .date-wrapper:focus-within:has(.date-clear-btn) .date-clear-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+:host .date-wrapper:hover:has(.date-clear-btn) .date-default-icon,
+:host .date-wrapper:focus-within:has(.date-clear-btn) .date-default-icon {
+    opacity: 0;
+}
+
+/* Chế độ nút lịch PrimeNG: không chừa chỗ cho icon tự vẽ */
+:host .date-button-mode ::ng-deep .p-datepicker input,
+:host .date-plain-mode ::ng-deep .p-datepicker input {
+    padding-right: var(--p-form-field-padding-x, 0.75rem);
+}
+
+/* Nút lịch (iconDisplay 'button') giữ đủ 2.5rem như PrimeNG/Diamond; ô nhập (width 100%) co lại phần còn lại. */
+:host .date-button-mode ::ng-deep .p-datepicker-dropdown {
+    flex-shrink: 0;
+}

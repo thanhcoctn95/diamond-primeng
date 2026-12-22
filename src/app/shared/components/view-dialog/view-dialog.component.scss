@@ -1,0 +1,390 @@
+.view-dialog-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: min(82vh, 54rem);
+  min-height: min(36rem, 82vh);
+}
+
+.view-dialog-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0;
+}
+
+// Panel styling - clean, minimal headers
+:host ::ng-deep .view-panel {
+  .p-panel-header {
+    padding: 0.625rem 1rem;
+    background: transparent;
+    border-bottom: 1px solid var(--p-surface-border);
+  }
+
+  .p-panel-content {
+    padding: 1rem;
+  }
+
+  .p-panel {
+    border-color: var(--p-surface-border);
+  }
+}
+
+.field-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--p-content-background);
+  border-radius: 0.5rem;
+  border: 1px solid var(--p-surface-border);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--p-primary-color);
+  }
+}
+
+.field-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--p-text-muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.field-value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--p-text-color);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.field-value-tag {
+  display: inline-block;
+  margin-top: 0.125rem;
+}
+
+// Code block wrapper with copy button
+.field-code-wrapper {
+  position: relative;
+  margin-top: 0.25rem;
+  min-width: 0;
+
+  &:hover .field-code-copy {
+    opacity: 1;
+  }
+}
+
+.field-code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--p-surface-border);
+  border-radius: 0.375rem;
+  background-color: color-mix(in srgb, var(--p-content-background) 82%, var(--p-surface-500));
+  box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--p-surface-900, #0f172a) 18%, transparent);
+  color: var(--p-text-color);
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--p-primary-color) 14%, var(--p-content-background));
+    border-color: color-mix(in srgb, var(--p-primary-color) 45%, var(--p-surface-border));
+    color: var(--p-primary-color);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+
+  i {
+    font-size: 0.875rem;
+  }
+
+  // Checkmark state after copy
+  i.pi-check {
+    color: var(--p-green-500);
+  }
+}
+
+.field-code {
+  font-size: 0.75rem;
+  padding: 0.75rem;
+  padding-right: 2.5rem; // Space for copy button
+  border-radius: 0.375rem;
+  max-height: min(70vh, 48rem);
+  overflow-x: auto;
+  overflow-y: auto;
+  margin: 0; // Reset margin since wrapper handles it
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  line-height: 1.45;
+  min-height: 16rem;
+  white-space: pre;
+  word-break: normal;
+  background-color: var(--p-content-background);
+  color: var(--p-text-color);
+  border: 1px solid var(--p-surface-border);
+}
+
+// Code block variants - theme-aware for light/dark mode
+// Uses color-mix() for modern browsers with fallbacks
+.field-code--success {
+  // Fallback for older browsers
+  background-color: var(--p-green-100, #dcfce7);
+  border-color: var(--p-green-300, #86efac);
+  color: var(--p-text-color);
+  // Modern browsers with color-mix support
+  @supports (background-color: color-mix(in srgb, red 50%, blue)) {
+    background-color: color-mix(in srgb, var(--p-green-500) 10%, var(--p-surface-ground));
+    border-color: color-mix(in srgb, var(--p-green-500) 30%, var(--p-surface-border));
+  }
+}
+
+.field-code--danger {
+  // Fallback for older browsers
+  background-color: var(--p-red-100, #fee2e2);
+  border-color: var(--p-red-300, #fca5a5);
+  color: var(--p-text-color);
+  // Modern browsers with color-mix support
+  @supports (background-color: color-mix(in srgb, red 50%, blue)) {
+    background-color: color-mix(in srgb, var(--p-red-500) 10%, var(--p-surface-ground));
+    border-color: color-mix(in srgb, var(--p-red-500) 30%, var(--p-surface-border));
+  }
+}
+
+// Old value styling (minimal - no background, just border for structure)
+.field-code--old {
+  background-color: transparent;
+  border-color: var(--p-surface-border);
+  color: var(--p-text-muted-color);
+}
+
+// New value styling (highlighted appearance)
+.field-code--new {
+  // Fallback for older browsers
+  background-color: var(--p-primary-100, #dbeafe);
+  border-color: var(--p-primary-300, #93c5fd);
+  color: var(--p-text-color);
+  // Modern browsers with color-mix support
+  @supports (background-color: color-mix(in srgb, red 50%, blue)) {
+    background-color: color-mix(in srgb, var(--p-primary-500) 10%, var(--p-surface-ground));
+    border-color: color-mix(in srgb, var(--p-primary-500) 30%, var(--p-surface-border));
+  }
+}
+
+.view-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid var(--p-surface-border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+:host-context(.p-dialog-maximized),
+:host-context(.p-dynamic-dialog-maximized) {
+  .view-dialog-wrapper {
+    height: calc(100vh - 8rem);
+    max-height: calc(100vh - 8rem);
+    min-height: 0;
+  }
+
+  .field-code {
+    max-height: calc(100vh - 14rem);
+  }
+}
+
+:host ::ng-deep {
+  .view-panel .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .view-panel .col-span-2 {
+    grid-column: 1 / -1;
+  }
+
+  .audit-diff-shell {
+    border: 1px solid var(--p-surface-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--p-content-background);
+    color: var(--p-text-color);
+  }
+
+  .audit-diff-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--p-content-background);
+    border-bottom: 1px solid var(--p-surface-border);
+    font-weight: 600;
+    color: var(--p-text-color);
+  }
+
+  .audit-diff-summary span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .audit-diff-summary strong {
+    color: var(--p-primary-color);
+    white-space: nowrap;
+  }
+
+  .audit-diff-table-wrap {
+    overflow: auto;
+    max-height: 26rem;
+  }
+
+  .audit-diff-table {
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8125rem;
+  }
+
+  .audit-diff-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem;
+    text-align: left;
+    background: var(--p-content-background);
+    border-bottom: 1px solid var(--p-surface-border);
+    color: var(--p-text-muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.6875rem;
+  }
+
+  .audit-diff-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--p-surface-border);
+    border-right: 1px solid color-mix(in srgb, var(--p-surface-border) 70%, transparent);
+    vertical-align: top;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    color: var(--p-text-color);
+    background: var(--p-content-background);
+  }
+
+  .audit-diff-table td:last-child,
+  .audit-diff-table th:last-child {
+    border-right: 0;
+  }
+
+  .audit-diff-field {
+    width: 22%;
+  }
+
+  .audit-diff-field code {
+    display: block;
+    font-weight: 700;
+    color: var(--p-text-color);
+    margin-bottom: 0.25rem;
+  }
+
+  .audit-diff-field span {
+    display: inline-flex;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    background: var(--p-surface-100, var(--p-content-background));
+    color: var(--p-text-muted-color);
+  }
+
+  .audit-diff-old {
+    background: var(--p-content-background) !important;
+    color: var(--p-text-color);
+  }
+
+  .audit-diff-new {
+    background: var(--p-content-background) !important;
+    color: var(--p-text-color);
+  }
+
+  .audit-empty-diff {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 1rem;
+    border: 1px dashed var(--p-surface-border);
+    border-radius: 0.75rem;
+    color: var(--p-text-muted-color);
+    background: color-mix(in srgb, var(--p-surface-500) 8%, var(--p-content-background));
+  }
+
+  .audit-raw-diff {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+  }
+
+  .audit-raw-card {
+    border: 1px solid var(--p-surface-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--p-content-background);
+    color: var(--p-text-color);
+  }
+
+  .audit-raw-card pre {
+    margin: 0;
+    padding: 0.875rem;
+    max-height: 20rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.75rem;
+    color: var(--p-text-color);
+    background: color-mix(in srgb, var(--p-surface-500) 7%, var(--p-content-background));
+  }
+
+  .audit-diff-title {
+    padding: 0.625rem 0.875rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--p-surface-border);
+    color: var(--p-text-color);
+    background: color-mix(in srgb, var(--p-surface-500) 8%, var(--p-content-background));
+  }
+
+  @media (max-width: 640px) {
+    .audit-diff-summary {
+      grid-template-columns: 1fr;
+    }
+
+    .audit-diff-summary strong {
+      justify-self: start;
+    }
+
+    .audit-diff-table {
+      min-width: 42rem;
+    }
+
+    .audit-diff-table th,
+    .audit-diff-table td {
+      padding: 0.625rem;
+    }
+  }
+}

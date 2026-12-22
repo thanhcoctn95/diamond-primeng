@@ -1,0 +1,72 @@
+// Truncate text inside input visually via CSS utility class when needed
+.truncate-input input[type="text"],
+.truncate-input input[type="number"],
+.truncate-input input[type="password"],
+.truncate-input textarea {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Default trailing icon; uses theme colors */
+.input-default-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: var(--p-text-color-secondary, #6b7280);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Clear button theme colors */
+.clear-btn {
+  color: var(--p-text-color-secondary, #6b7280);
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+.clear-btn:hover,
+.clear-btn:focus-visible {
+  color: var(--p-text-color, #111827);
+}
+
+.password-input {
+  padding-right: 4.5rem;
+}
+
+.password-clear-btn,
+.password-eye-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.password-clear-btn {
+  right: 2.75rem;
+  z-index: 2;
+}
+
+.password-eye-btn {
+  right: 0.875rem;
+  z-index: 2;
+}
+
+/* Hide default icon only when clear button exists (has value) and hover/focus */
+:host .group:has(.clear-btn):hover .input-default-icon,
+:host .group:has(.clear-btn):focus-within .input-default-icon {
+  opacity: 0;
+}
+
+.eye-btn {
+  color: var(--p-text-color-secondary, #6b7280);
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.eye-btn:hover,
+.eye-btn:focus-visible {
+  color: var(--p-text-color, #111827);
+}

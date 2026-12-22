@@ -1,0 +1,260 @@
+<!-- Biến thể dựa trên p-fileupload (advanced / basic / dropzone / gallery) -->
+@if (usesPrimeUpload) {
+  @switch (variant) {
+    @case ('basic') {
+      <p-fileupload #pfu mode="basic" [name]="name" [accept]="accept" [maxFileSize]="maxSize" [disabled]="disabled"
+        [chooseLabel]="chooseLabel" [customUpload]="true" (uploadHandler)="onPrimeUpload($event, pfu)" />
+    }
+    @case ('dropzone') {
+      <p-fileupload #pfu [name]="name" [accept]="accept" [maxFileSize]="maxSize" [disabled]="disabled" [multiple]="true"
+        [customUpload]="true" (uploadHandler)="onPrimeUpload($event, pfu)" (onRemove)="onPrimeRemove(pfu)"
+        [pt]="{ root: { class: 'border! border-dashed!' }, header: { class: 'hidden!' }, content: { class: 'p-8!' } }">
+        <ng-template #content let-files let-messages="messages" let-removeFileCallback="removeFileCallback">
+          @if (messages?.length) {
+            <div class="flex flex-col gap-2">
+              @for (m of messages; track $index) {
+                <p-message severity="error">{{ m.text ?? m.summary + ' ' + m.detail }}</p-message>
+              }
+            </div>
+          }
+          @if (files.length) {
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-muted-color">{{ files.length }} {{ text.filesSelected }}</span>
+                <div class="flex items-center gap-2">
+                  <button pButton variant="text" size="small" (click)="pfu.upload()">{{ text.upload }}</button>
+                  <button pButton variant="text" size="small" severity="danger" (click)="pfu.clear()">{{ text.clearAll }}</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                @for (file of files; track file.name + file.size; let i = $index) {
+                  <div class="flex items-center justify-between p-3 rounded-lg bg-surface-50 dark:bg-surface-800">
+                    <div class="flex items-center gap-3">
+                      <i class="pi pi-cloud-upload text-primary shrink-0"></i>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-medium">{{ file.name }}</span>
+                        <span class="text-xs text-muted-color">{{ formatFileSize(file.size) }}</span>
+                      </div>
+                    </div>
+                    <button pButton type="button" icon="pi pi-times" variant="text" severity="secondary" size="small"
+                      [rounded]="true" (click)="removeFileCallback($event, i)"></button>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </ng-template>
+        <ng-template #empty>
+          <div class="flex flex-col items-center justify-center gap-3 py-8 cursor-pointer" (click)="pfu.choose()">
+            <i class="pi pi-cloud-upload text-4xl text-muted-color"></i>
+            <div class="text-center">
+              <p class="text-lg font-medium mt-0 mb-1">{{ text.dropTitle }}</p>
+              <p class="text-sm text-muted-color m-0">{{ text.dropSubtitle }}</p>
+            </div>
+          </div>
+        </ng-template>
+      </p-fileupload>
+    }
+    @case ('gallery') {
+      <p-fileupload #pfu [name]="name" [accept]="accept" [maxFileSize]="maxSize" [disabled]="disabled" [multiple]="true"
+        [customUpload]="true" (uploadHandler)="onPrimeUpload($event, pfu)" [pt]="{ root: { class: 'border-0!' } }">
+        <ng-template #header let-files let-chooseCallback="chooseCallback" let-uploadCallback="uploadCallback">
+          <div class="flex items-center gap-2">
+            <button pButton type="button" severity="secondary" [outlined]="true" (click)="chooseCallback()">
+              <i class="pi pi-plus"></i> {{ text.addImages }}
+            </button>
+            @if (files?.length > 0) {
+              <button pButton type="button" (click)="uploadCallback()"><i class="pi pi-upload"></i> {{ text.uploadAll }}</button>
+            }
+          </div>
+        </ng-template>
+        <ng-template #content let-files let-removeFileCallback="removeFileCallback">
+          @if (files?.length > 0) {
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              @for (file of files; track file.name + file.type + file.size; let i = $index) {
+                <div class="group relative rounded-lg overflow-hidden border border-surface-200 dark:border-surface-700">
+                  <img class="w-full h-32 object-cover" [src]="file.objectURL" [alt]="file.name" />
+                  <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <button type="button" pButton icon="pi pi-times" [rounded]="true" severity="danger"
+                      (click)="removeFileCallback($event, i)"></button>
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-medium truncate">{{ file.name }}</div>
+                    <div class="text-xs text-muted-color">{{ formatFileSize(file.size) }}</div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </ng-template>
+        <ng-template #empty>
+          <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-xl p-12 text-center">
+            <p class="text-muted-color m-0!">{{ text.galleryEmpty }}</p>
+          </div>
+        </ng-template>
+      </p-fileupload>
+    }
+    @default {
+      <p-fileupload #pfu [name]="name" [accept]="accept" [maxFileSize]="maxSize" [disabled]="disabled" [multiple]="true"
+        [chooseLabel]="chooseLabel" [customUpload]="true" (uploadHandler)="onPrimeUpload($event, pfu)"
+        [pt]="{ header: { class: 'flex-wrap' } }">
+        <ng-template #empty>
+          <div>{{ text.empty }}</div>
+        </ng-template>
+      </p-fileupload>
+    }
+  }
+} @else {
+<!-- Avatar/Circular Mode -->
+<ng-container *ngIf="circular; else defaultMode">
+  <div class="avatar-upload" [class.disabled]="disabled">
+    <div
+      class="avatar-container"
+      [style.width.px]="previewWidth"
+      [style.height.px]="previewHeight"
+      (click)="triggerFileInput()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      [class.drag-over]="dragOver"
+    >
+      <!-- Preview Image -->
+      <img
+        *ngIf="displayPreview"
+        [src]="displayPreview"
+        alt="Avatar"
+        class="avatar-image"
+      />
+
+      <!-- Placeholder -->
+      <div *ngIf="!displayPreview" class="avatar-placeholder">
+        <i class="pi pi-user"></i>
+      </div>
+
+      <!-- Overlay -->
+      <div class="avatar-overlay" *ngIf="!disabled">
+        <i class="pi pi-camera"></i>
+        <span>{{
+          selectedFile ? t("common.changeImage") : t("common.uploadImage")
+        }}</span>
+      </div>
+    </div>
+
+    <!-- Remove button -->
+    <button
+      *ngIf="hasFile && !disabled"
+      type="button"
+      pButton
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-sm avatar-remove-btn"
+      (click)="removeFile(); $event.stopPropagation()"
+      [pTooltip]="t('common.removeImage')"
+    ></button>
+
+    <!-- Hint -->
+    <small *ngIf="hint" class="avatar-hint">{{ hint }}</small>
+  </div>
+</ng-container>
+
+<!-- Default File Upload Mode -->
+<ng-template #defaultMode>
+  <div class="file-upload" [class.disabled]="disabled">
+    <!-- Label -->
+    <label *ngIf="resolvedLabel" class="file-upload-label">
+      {{ resolvedLabel }}
+      <span *ngIf="required" class="text-red-500">*</span>
+    </label>
+
+    <!-- Drop Zone -->
+    <div
+      class="drop-zone"
+      [class.drag-over]="dragOver"
+      [class.has-file]="selectedFile || displayPreview"
+      (click)="triggerFileInput()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <!-- No file selected and no existing image -->
+      <ng-container *ngIf="!selectedFile && !displayPreview">
+        <i class="pi pi-cloud-upload drop-icon"></i>
+        <p class="drop-text">{{ resolvedPlaceholder }}</p>
+        <small class="drop-hint">{{
+          t("common.maxFileSize", { size: formatFileSize(maxSize) })
+        }}</small>
+      </ng-container>
+
+      <!-- Show image preview (new file or existing) -->
+      <ng-container *ngIf="displayPreview">
+        <div class="selected-file">
+          <img
+            [src]="displayPreview"
+            alt="Preview"
+            class="file-preview"
+            [style.maxWidth.px]="previewWidth"
+            [style.maxHeight.px]="previewHeight"
+          />
+          <!-- Remove button -->
+          <button
+            *ngIf="!disabled"
+            type="button"
+            pButton
+            icon="pi pi-times"
+            class="p-button-rounded p-button-danger p-button-sm remove-btn"
+            (click)="removeFile(); $event.stopPropagation()"
+            [pTooltip]="t('common.removeFile')"
+          ></button>
+        </div>
+      </ng-container>
+
+      <!-- File selected but not an image -->
+      <ng-container *ngIf="selectedFile && !previewUrl">
+        <div class="selected-file">
+          <div class="file-info">
+            <i [class]="getFileIcon(selectedFile)" class="file-icon"></i>
+            <div class="file-details">
+              <span class="file-name">{{ selectedFile.name }}</span>
+              <span class="file-size">{{
+                formatFileSize(selectedFile.size)
+              }}</span>
+            </div>
+          </div>
+          <!-- Remove button -->
+          <button
+            *ngIf="!disabled"
+            type="button"
+            pButton
+            icon="pi pi-times"
+            class="p-button-rounded p-button-danger p-button-sm remove-btn"
+            (click)="removeFile(); $event.stopPropagation()"
+            [pTooltip]="t('common.removeFile')"
+          ></button>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Progress bar -->
+    <p-progressBar
+      *ngIf="uploading"
+      [value]="uploadProgress"
+      [showValue]="true"
+      styleClass="mt-2"
+    ></p-progressBar>
+
+    <!-- Hint -->
+    <small *ngIf="hint" class="file-hint">{{ hint }}</small>
+  </div>
+</ng-template>
+
+<!-- Hidden file input -->
+<input
+  #fileInput
+  type="file"
+  [accept]="accept"
+  [disabled]="disabled"
+  [multiple]="multiple"
+  (change)="onFileSelected($event)"
+  class="hidden-input"
+/>
+
+}

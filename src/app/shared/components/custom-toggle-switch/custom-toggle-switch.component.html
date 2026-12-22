@@ -1,0 +1,24 @@
+<div class="custom-toggle-switch-wrapper">
+  @if (label) {
+    <label [for]="id" class="block text-sm font-medium mb-1">{{ label }}</label>
+  }
+  <div class="flex items-center gap-2">
+    @if (leftLabel) {
+      <label [for]="id">{{ leftLabel }}</label>
+    }
+    <p-toggleswitch
+      [inputId]="id"
+      [ariaLabel]="ariaLabel"
+      [(ngModel)]="value"
+      [disabled]="disabled"
+      [pTooltip]="currentTooltip"
+      tooltipPosition="top"
+    ></p-toggleswitch>
+    @if (rightLabel) {
+      <label [for]="id">{{ rightLabel }}</label>
+    }
+    @if (showInlineLabel && currentInlineLabel) {
+      <span class="text-sm">{{ currentInlineLabel }}</span>
+    }
+  </div>
+</div>

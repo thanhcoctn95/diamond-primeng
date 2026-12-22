@@ -1,0 +1,14 @@
+.custom-number-input-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    :host ::ng-deep {
+        .p-inputnumber {
+            width: 100%;
+        }
+
+        .p-inputnumber-input {
+            width: 100%;
+        }
+    }
+}

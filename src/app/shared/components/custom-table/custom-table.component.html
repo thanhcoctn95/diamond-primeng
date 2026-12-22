@@ -1,0 +1,626 @@
+<div *ngIf="showToolbar" class="flex items-center justify-between mb-2">
+  <div class="flex items-center gap-2">
+    <ng-content select="[slot=actions]"></ng-content>
+  </div>
+  <div class="flex items-center gap-2">
+    <input
+      *ngIf="config.showGlobalFilter"
+      pInputText
+      [placeholder]="t('common.searchPlaceholder')"
+      [(ngModel)]="globalFilterValue"
+      (ngModelChange)="onGlobalFilterChange($event)"
+      style="width: 20rem"
+    />
+    <button
+      *ngIf="!layoutService.isSearchCardVisible()"
+      type="button"
+      pButton
+      icon="pi pi-filter"
+      severity="secondary"
+      [outlined]="true"
+      class="shrink-0"
+      [pTooltip]="t('common.openFilter')"
+      tooltipPosition="left"
+      (click)="onFilterClick()"
+    ></button>
+    <p-multiselect
+      *ngIf="showColumnSelector"
+      display="chip"
+      [options]="columns"
+      [(ngModel)]="selectedColumns"
+      optionLabel="header"
+      [filter]="true"
+      [showToggleAll]="true"
+    >
+      <ng-template pTemplate="selectedItems">
+        <span class="flex items-center gap-2">
+          <i class="pi pi-sliders-h"></i>
+          <span>{{ t("common.show") }}</span>
+        </span>
+      </ng-template>
+    </p-multiselect>
+  </div>
+</div>
+
+<!-- totalRecords: bảng không lazy truyền 0 để PrimeNG tự đếm theo value — PrimeNG giữ cố định giá trị totalRecords đầu tiên, truyền data.length sẽ làm tổng không đổi khi thêm/xoá dòng. -->
+<p-table
+  [columns]="selectedColumns"
+  #dt
+  [value]="data"
+  [rows]="config.rows || 10"
+  [paginator]="
+    showPaginator !== undefined ? showPaginator : config.paginator !== false
+  "
+  [lazy]="config.lazy || false"
+  [totalRecords]="config.lazy ? config.totalRecords : (config.totalRecords ?? 0)"
+  [loading]="config.loading || false"
+  [selectionMode]="selectionMode"
+  [globalFilterFields]="config.globalFilterFields || []"
+  [tableStyle]="config.tableStyle || (plain ? null : { 'min-width': '50rem' })"
+  [(selection)]="selectedItems"
+  [rowHover]="config.rowHover ?? !plain"
+  [dataKey]="config.dataKey || 'id'"
+  [showCurrentPageReport]="config.showCurrentPageReport === true"
+  [currentPageReportTemplate]="config.currentPageReportTemplate || '{currentPage} of {totalPages}'"
+  [pt]="config.pt"
+  [(first)]="first"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  paginatorDropdownAppendTo="body"
+  [size]="tableSize"
+  [showGridlines]="config.showGridlines ?? !plain"
+  [resizableColumns]="resizable"
+  [columnResizeMode]="config.columnResizeMode || 'expand'"
+  [scrollable]="scrollable"
+  [scrollHeight]="scrollable ? config.scrollHeight || '500px' : undefined"
+  [sortField]="config.sortField || null"
+  [sortOrder]="config.sortOrder || 1"
+  [sortMode]="config.sortMode || 'single'"
+  [rowGroupMode]="config.rowGroupMode"
+  [groupRowsBy]="config.groupRowsBy"
+  [styleClass]="config.styleClass"
+  [tableStyleClass]="config.tableStyleClass"
+  [exportFilename]="config.exportFilename || 'download'"
+  [customSort]="config.customSort === true"
+  (sortFunction)="sortFunction.emit($event)"
+  (onLazyLoad)="onLazyLoad($event)"
+  (onSelectionChange)="onSelectionChange($event)"
+  (onHeaderCheckboxToggle)="onHeaderCheckboxToggle($event)"
+  (onRowSelect)="onRowSelectOrUnselect()"
+  (onRowUnselect)="onRowSelectOrUnselect()"
+  [expandedRowKeys]="expandedRowKeys"
+>
+  <ng-template pTemplate="paginatorright">
+    <span
+      *ngIf="config.showPageReport !== false && config.showCurrentPageReport !== true"
+      class="text-sm text-gray-600 ml-2"
+      >{{ getPageReport() }}</span
+    >
+  </ng-template>
+
+  <!-- Caption: custom template (#captionTemplate) or built-in "Clear + Keyword Search" (config.captionSearch) -->
+  <ng-container *ngIf="hasCaption">
+    <ng-template pTemplate="caption">
+      <ng-container
+        *ngIf="captionTemplate; else builtInCaption"
+        [ngTemplateOutlet]="captionTemplate"
+        [ngTemplateOutletContext]="{ $implicit: this }"
+      ></ng-container>
+      <ng-template #builtInCaption>
+        <div class="flex flex-wrap justify-between gap-2">
+          <button
+            pButton
+            type="button"
+            [outlined]="true"
+            (click)="clear()"
+          >
+            <i class="pi pi-filter-slash" pButtonIcon></i>
+            <span pButtonLabel>{{ captionSearch.clearLabel || "Clear" }}</span>
+          </button>
+          <p-iconfield class="min-w-0">
+            <p-inputicon>
+              <i class="pi pi-search"></i>
+            </p-inputicon>
+            <input
+              pInputText
+              type="text"
+              class="max-w-full"
+              [placeholder]="
+                captionSearch.placeholder || t('common.searchPlaceholder')
+              "
+              [(ngModel)]="globalFilterValue"
+              (ngModelChange)="onGlobalFilterChange($event)"
+            />
+          </p-iconfield>
+        </div>
+      </ng-template>
+    </ng-template>
+  </ng-container>
+
+  <!-- Colgroup template required for scrollable + resizable columns -->
+  <ng-template *ngIf="!plain" pTemplate="colgroup" let-columns>
+    <colgroup>
+      <col *ngIf="showExpander" [style.width]="expanderWidth" />
+      <col *ngIf="showSelection" style="width: 3.5rem" />
+      <col
+        *ngFor="let col of columns"
+        [ngStyle]="col.style || { 'min-width': '150px' }"
+      />
+      <col *ngIf="showActions" style="width: 10rem" />
+    </colgroup>
+  </ng-template>
+
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th
+        *ngIf="showExpander"
+        [style.width]="expanderWidth"
+        [style.min-width]="expanderWidth"
+        style="text-align: center"
+      ></th>
+      <!-- Selection column: sticky left via CSS (not pFrozenColumn - conflicts with resize) -->
+      <th *ngIf="showSelection && plain" [style.width]="config.selectionWidth || '3rem'">
+        <p-tableHeaderCheckbox />
+      </th>
+      <th
+        *ngIf="showSelection && !plain"
+        class="sticky-selection-column"
+        style="width: 3.5rem; min-width: 3.5rem; text-align: center"
+      >
+        <p-tableHeaderCheckbox />
+      </th>
+      <ng-container *ngFor="let col of columns">
+        <!-- Frozen data column: NOT resizable due to PrimeNG bug #17810 -->
+        <th
+          *ngIf="col.frozen === true"
+          pFrozenColumn
+          [frozen]="true"
+          [alignFrozen]="col.alignFrozen"
+          [pSortableColumn]="col.sortable !== false ? col.field : null"
+          [pSortableColumnDisabled]="col.sortable === false"
+          [ngStyle]="col.style"
+          [ngClass]="col.headerClass"
+          [style.text-align]="col.headerAlign || config.headerAlign || (plain ? null : 'center')"
+          [attr.title]="config.showTooltip !== false ? col.header : null"
+        >
+          <ng-container
+            *ngTemplateOutlet="headerCellContent; context: { $implicit: col }"
+          ></ng-container>
+        </th>
+        <!-- Non-frozen column: resizable -->
+        <th
+          *ngIf="col.frozen !== true"
+          pResizableColumn
+          [pResizableColumnDisabled]="!resizable"
+          [pSortableColumn]="col.sortable !== false ? col.field : null"
+          [pSortableColumnDisabled]="col.sortable === false"
+          [ngStyle]="col.style"
+          [ngClass]="col.headerClass"
+          [style.text-align]="col.headerAlign || config.headerAlign || (plain ? null : 'center')"
+          [attr.title]="config.showTooltip !== false ? col.header : null"
+        >
+          <ng-container
+            *ngTemplateOutlet="headerCellContent; context: { $implicit: col }"
+          ></ng-container>
+        </th>
+      </ng-container>
+      <!-- Action column: CSS sticky right (pFrozenColumn conflicts with resizableColumns - PrimeNG bug #17810) -->
+      <th *ngIf="showActions && plain" [ngStyle]="config.actionsStyle" [style.width]="config.actionsStyle ? null : config.actionsWidth || '6rem'">
+        {{ config.actionsHeader ?? t("common.actions") }}
+      </th>
+      <th
+        *ngIf="showActions && !plain"
+        class="sticky-action-column"
+        style="min-width: 10rem; width: 10rem; text-align: center"
+      >
+        {{ config.actionsHeader ?? t("common.actions") }}
+      </th>
+    </tr>
+  </ng-template>
+
+  <!-- Header cell content: title + sort icon, or title + column filter menu (col.filter) -->
+  <ng-template #headerCellContent let-col>
+    <ng-container *ngIf="!col.filter; else filterHeader">
+      <span *ngIf="plain && config.headerLayout !== 'inline'; else defaultHeader" class="flex items-center gap-2">{{ col.header }} <p-sortIcon *ngIf="col.sortable !== false" [field]="col.field" /></span>
+      <ng-template #defaultHeader>
+        {{ col.header }}
+        <p-sortIcon *ngIf="col.sortable !== false" [field]="col.field" />
+      </ng-template>
+    </ng-container>
+    <ng-template #filterHeader>
+      <div class="flex justify-between items-center">
+        <span>
+          {{ col.header }}
+          <p-sortIcon *ngIf="col.sortable !== false" [field]="col.field" />
+        </span>
+        <!-- Separate branches so the #filter / #footer templates stay direct children of p-columnFilter -->
+        @if (col.filter.template) {
+          <p-columnFilter
+            [type]="col.filter.type || 'text'"
+            [field]="col.filter.field || col.field"
+            [display]="col.filter.display || 'menu'"
+            [matchMode]="col.filter.matchMode"
+            [placeholder]="col.filter.placeholder"
+            [currency]="col.filter.currency"
+            [locale]="col.filter.locale"
+            [showMatchModes]="col.filter.showMatchModes !== false"
+            [showOperator]="col.filter.showOperator !== false"
+            [showAddButton]="col.filter.showAddButton !== false"
+            [showClearButton]="col.filter.showClearButton !== false"
+            [showApplyButton]="col.filter.showApplyButton !== false"
+          >
+            <ng-template
+              #filter
+              let-value
+              let-filterCallback="filterCallback"
+              let-filterConstraint="filterConstraint"
+            >
+              <ng-container
+                *ngTemplateOutlet="
+                  col.filter.template;
+                  context: {
+                    $implicit: value,
+                    filterCallback: filterCallback,
+                    filterConstraint: filterConstraint,
+                    col: col,
+                  }
+                "
+              ></ng-container>
+            </ng-template>
+          </p-columnFilter>
+        } @else if (col.filter.buttonBar) {
+          <p-columnFilter
+            #colFilter
+            [type]="col.filter.type || 'text'"
+            [field]="col.filter.field || col.field"
+            [display]="col.filter.display || 'menu'"
+            [matchMode]="col.filter.matchMode"
+            [placeholder]="col.filter.placeholder"
+            [currency]="col.filter.currency"
+            [locale]="col.filter.locale"
+            [showMatchModes]="col.filter.showMatchModes !== false"
+            [showOperator]="col.filter.showOperator !== false"
+            [showAddButton]="col.filter.showAddButton !== false"
+            [showClearButton]="false"
+            [showApplyButton]="false"
+          >
+            <ng-template #footer>
+              <div class="p-datatable-filter-buttonbar">
+                <button
+                  pButton
+                  type="button"
+                  severity="secondary"
+                  aria-label="Clear filter"
+                  (click)="colFilter.clearFilter()"
+                >
+                  <i class="pi pi-times" pButtonIcon></i>
+                </button>
+                <button
+                  pButton
+                  type="button"
+                  severity="success"
+                  aria-label="Apply filter"
+                  (click)="colFilter.applyFilter()"
+                >
+                  <i class="pi pi-check" pButtonIcon></i>
+                </button>
+              </div>
+            </ng-template>
+          </p-columnFilter>
+        } @else {
+          <p-columnFilter
+            [type]="col.filter.type || 'text'"
+            [field]="col.filter.field || col.field"
+            [display]="col.filter.display || 'menu'"
+            [matchMode]="col.filter.matchMode"
+            [placeholder]="col.filter.placeholder"
+            [currency]="col.filter.currency"
+            [locale]="col.filter.locale"
+            [showMatchModes]="col.filter.showMatchModes !== false"
+            [showOperator]="col.filter.showOperator !== false"
+            [showAddButton]="col.filter.showAddButton !== false"
+            [showClearButton]="col.filter.showClearButton !== false"
+            [showApplyButton]="col.filter.showApplyButton !== false"
+          />
+        }
+      </div>
+    </ng-template>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-item let-columns="columns">
+    <tr [ngClass]="config.rowClass" (click)="rowClick.emit(item)">
+      <td
+        *ngIf="showExpander"
+        [style.width]="expanderWidth"
+        [style.min-width]="expanderWidth"
+      >
+        <button
+          pButton
+          type="button"
+          [text]="true"
+          [rounded]="true"
+          [plain]="true"
+          [attr.aria-label]="isRowExpanded(item) ? 'Collapse row' : 'Expand row'"
+          (click)="toggleRow(item)"
+        >
+          <i
+            pButtonIcon
+            [class]="
+              isRowExpanded(item) ? 'pi pi-chevron-down' : 'pi pi-chevron-right'
+            "
+          ></i>
+        </button>
+      </td>
+      <td *ngIf="showSelection && plain" [style.width]="config.selectionWidth || '3rem'" (click)="rowClick.observed && $event.stopPropagation()">
+        <p-tableCheckbox [value]="item" />
+      </td>
+      <td
+        *ngIf="showSelection && !plain"
+        class="sticky-selection-column"
+        style="width: 3.5rem; min-width: 3.5rem; text-align: center"
+        (click)="$event.stopPropagation()"
+      >
+        <p-tableCheckbox [value]="item" />
+      </td>
+      <ng-container *ngFor="let col of columns">
+        <!-- Frozen column -->
+        <td
+          *ngIf="col.frozen === true"
+          pFrozenColumn
+          [frozen]="true"
+          [alignFrozen]="col.alignFrozen"
+          [ngStyle]="col.style"
+          [style.text-align]="col.textAlign || (plain ? null : 'left')"
+          [attr.title]="
+            config.showTooltip !== false ? getCellTooltip(item, col) : null
+          "
+          [attr.data-type]="col.type || 'text'"
+          [ngClass]="col.cellClass"
+          [class.cell-clickable]="col.onClick"
+          (click)="col.onClick && col.onClick(item, col)"
+        >
+          <ng-container [ngSwitch]="col.type || 'text'">
+            <span *ngSwitchCase="'text'" [ngClass]="col.textClass">{{ getCellValue(item, col) }}</span>
+            <span *ngSwitchCase="'date'">{{
+              formatDateCell(item[col.field])
+            }}</span>
+            <span *ngSwitchCase="'tag'">
+              <p-tag
+                *ngIf="item[col.field] != null && item[col.field] !== ''"
+                [value]="
+                  col.tagValue ? col.tagValue(item[col.field]) : item[col.field]
+                "
+                [severity]="
+                  col.tagSeverity ? col.tagSeverity(item[col.field]) : 'info'
+                "
+              />
+            </span>
+            <span *ngSwitchCase="'html'" [innerHTML]="item[col.field]"></span>
+            <span *ngSwitchCase="'number'">{{
+              item[col.field] | number: col.numberFormat || "1.0-2"
+            }}</span>
+            <span *ngSwitchCase="'currency'">{{
+              item[col.field] | currency: col.currencyCode || "VND"
+            }}</span>
+            <span *ngSwitchCase="'boolean'">{{
+              item[col.field]
+                ? col.booleanTrueText || t("common.yes")
+                : col.booleanFalseText || t("common.no")
+            }}</span>
+            <span
+              *ngSwitchCase="'image'"
+              class="inline-flex items-center justify-center"
+            >
+              <img
+                *ngIf="getImageSrc(item, col)"
+                [src]="getImageSrc(item, col)"
+                [alt]="col.imageAlt || ''"
+                [ngStyle]="
+                  col.imageStyle || {
+                    width: '40px',
+                    height: '40px',
+                    'border-radius': '50%',
+                    'object-fit': 'cover',
+                  }
+                "
+                (click)="col.onImageClick && col.onImageClick(item)"
+              />
+              <i
+                *ngIf="!getImageSrc(item, col) && !isImageLoading(item, col)"
+                [class]="col.noImageIcon || 'pi pi-image'"
+                style="color: var(--p-surface-400); font-size: 1.2rem"
+              ></i>
+              <i
+                *ngIf="isImageLoading(item, col)"
+                class="pi pi-spin pi-spinner"
+                style="color: var(--p-surface-400); font-size: 1rem"
+              ></i>
+            </span>
+            <ng-container *ngSwitchCase="'custom'">
+              <span *ngIf="!plain">
+                <ng-container
+                  *ngTemplateOutlet="
+                    col.customTemplate;
+                    context: { $implicit: item, col: col }
+                  "
+                ></ng-container>
+              </span>
+              <ng-container
+                *ngIf="plain"
+                [ngTemplateOutlet]="col.customTemplate"
+                [ngTemplateOutletContext]="{ $implicit: item, col: col }"
+              ></ng-container>
+            </ng-container>
+            <span *ngSwitchDefault>{{ getCellValue(item, col) }}</span>
+          </ng-container>
+        </td>
+        <!-- Non-frozen column -->
+        <td
+          *ngIf="col.frozen !== true"
+          [ngStyle]="col.style"
+          [style.text-align]="col.textAlign || (plain ? null : 'left')"
+          [attr.title]="
+            config.showTooltip !== false ? getCellTooltip(item, col) : null
+          "
+          [attr.data-type]="col.type || 'text'"
+          [ngClass]="col.cellClass"
+          [class.cell-clickable]="col.onClick"
+          (click)="col.onClick && col.onClick(item, col)"
+        >
+          <ng-container [ngSwitch]="col.type || 'text'">
+            <span *ngSwitchCase="'text'" [ngClass]="col.textClass">{{ getCellValue(item, col) }}</span>
+            <span *ngSwitchCase="'date'">{{
+              formatDateCell(item[col.field])
+            }}</span>
+            <span *ngSwitchCase="'tag'">
+              <p-tag
+                *ngIf="item[col.field] != null && item[col.field] !== ''"
+                [value]="
+                  col.tagValue ? col.tagValue(item[col.field]) : item[col.field]
+                "
+                [severity]="
+                  col.tagSeverity ? col.tagSeverity(item[col.field]) : 'info'
+                "
+              />
+            </span>
+            <span *ngSwitchCase="'html'" [innerHTML]="item[col.field]"></span>
+            <span *ngSwitchCase="'number'">{{
+              item[col.field] | number: col.numberFormat || "1.0-2"
+            }}</span>
+            <span *ngSwitchCase="'currency'">{{
+              item[col.field] | currency: col.currencyCode || "VND"
+            }}</span>
+            <span *ngSwitchCase="'boolean'">{{
+              item[col.field]
+                ? col.booleanTrueText || t("common.yes")
+                : col.booleanFalseText || t("common.no")
+            }}</span>
+            <span
+              *ngSwitchCase="'image'"
+              class="inline-flex items-center justify-center"
+            >
+              <img
+                *ngIf="getImageSrc(item, col)"
+                [src]="getImageSrc(item, col)"
+                [alt]="col.imageAlt || ''"
+                [ngStyle]="
+                  col.imageStyle || {
+                    width: '40px',
+                    height: '40px',
+                    'border-radius': '50%',
+                    'object-fit': 'cover',
+                  }
+                "
+                (click)="col.onImageClick && col.onImageClick(item)"
+              />
+              <i
+                *ngIf="!getImageSrc(item, col) && !isImageLoading(item, col)"
+                [class]="col.noImageIcon || 'pi pi-image'"
+                style="color: var(--p-surface-400); font-size: 1.2rem"
+              ></i>
+              <i
+                *ngIf="isImageLoading(item, col)"
+                class="pi pi-spin pi-spinner"
+                style="color: var(--p-surface-400); font-size: 1rem"
+              ></i>
+            </span>
+            <ng-container *ngSwitchCase="'custom'">
+              <span *ngIf="!plain">
+                <ng-container
+                  *ngTemplateOutlet="
+                    col.customTemplate;
+                    context: { $implicit: item, col: col }
+                  "
+                ></ng-container>
+              </span>
+              <ng-container
+                *ngIf="plain"
+                [ngTemplateOutlet]="col.customTemplate"
+                [ngTemplateOutletContext]="{ $implicit: item, col: col }"
+              ></ng-container>
+            </ng-container>
+            <span *ngSwitchDefault>{{ getCellValue(item, col) }}</span>
+          </ng-container>
+        </td>
+      </ng-container>
+      <td *ngIf="showActions && plain" [ngStyle]="config.actionsStyle" (click)="rowClick.observed && $event.stopPropagation()">
+        <div [class]="config.actionsClass ?? 'flex items-center gap-1'">
+          <ng-container
+            *ngTemplateOutlet="actionsTemplate; context: { $implicit: item }"
+          ></ng-container>
+        </div>
+      </td>
+      <td
+        *ngIf="showActions && !plain"
+        class="sticky-action-column"
+        style="min-width: 10rem; width: 10rem"
+      >
+        <div class="flex justify-center items-center gap-2 w-full">
+          <ng-container
+            *ngTemplateOutlet="actionsTemplate; context: { $implicit: item }"
+          ></ng-container>
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage" let-columns>
+    <tr *ngIf="config.emptyMessage !== false">
+      <td
+        [attr.colspan]="totalColspan"
+        [class]="config.emptyMessageClass || ''"
+        [ngStyle]="
+          config.emptyMessageClass ? null : config.emptyMessageStyle || {
+            'text-align': 'center',
+            padding: '2rem',
+            color: 'var(--p-text-muted-color)',
+          }
+        "
+      >
+        {{ config.emptyMessage || t("common.noData") }}
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- Row grouping (config.rowGroupMode = 'subheader'): #groupHeaderTemplate / #groupFooterTemplate -->
+  <ng-container *ngIf="groupHeaderTemplate">
+    <ng-template pTemplate="groupheader" let-item>
+      <tr pRowGroupHeader>
+        <td [attr.colspan]="totalColspan">
+          <ng-container
+            [ngTemplateOutlet]="groupHeaderTemplate!"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          ></ng-container>
+        </td>
+      </tr>
+    </ng-template>
+  </ng-container>
+  <ng-container *ngIf="groupFooterTemplate">
+    <ng-template pTemplate="groupfooter" let-item>
+      <tr>
+        <td [attr.colspan]="totalColspan">
+          <ng-container
+            [ngTemplateOutlet]="groupFooterTemplate!"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          ></ng-container>
+        </td>
+      </tr>
+    </ng-template>
+  </ng-container>
+
+  <!-- Row expansion template (PrimeNG v20 uses 'expandedrow', not 'rowexpansion') -->
+  <!-- Only register the expandedrow template when used: PrimeNG switches to a different body branch
+       (group header rendered after the row, no group footer) whenever an expandedrow template exists. -->
+  <ng-container *ngIf="rowExpansionTemplate">
+    <ng-template pTemplate="expandedrow" let-item>
+      <tr>
+        <td [attr.colspan]="totalColspan">
+          <ng-container
+            *ngIf="rowExpansionTemplate"
+            [ngTemplateOutlet]="rowExpansionTemplate"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          ></ng-container>
+        </td>
+      </tr>
+    </ng-template>
+  </ng-container>
+</p-table>

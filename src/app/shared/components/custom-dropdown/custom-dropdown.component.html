@@ -1,0 +1,102 @@
+<div [class]="wrapperClass">
+  <label *ngIf="label" [for]="id" [class]="labelClass">
+    {{ label }}
+    <span *ngIf="required" class="text-red-500">*</span>
+  </label>
+  <p-select
+    *ngIf="!multiple"
+    [inputId]="id"
+    [options]="options"
+    [(ngModel)]="value"
+    (ngModelChange)="onModelChange($event)"
+    (onShow)="onPanelShow()"
+    (onHide)="onPanelHide()"
+    [placeholder]="resolvedPlaceholder"
+    [optionLabel]="labelField"
+    [optionValue]="valueField"
+    [showClear]="shouldShowClearSingle()"
+    [filter]="filter"
+    [filterPlaceholder]="resolvedFilterPlaceholder"
+    [loading]="loading"
+    [disabled]="disabled"
+    (onFilter)="onFilterEvent($event)"
+    [appendTo]="appendTo"
+    [checkmark]="checkmark"
+    [panelStyleClass]="(checkmark && checkmarkPosition === 'right' ? 'cd-checkmark-right ' : '') + panelStyleClass"
+    [filterBy]="filterBy"
+    [styleClass]="
+      'w-full' +
+      (shouldShowClearSingle() ? ' cd-filled' : ' cd-empty') +
+      (styleClass ? ' ' + styleClass : '')
+    "
+    [panelStyle]="panelStyle"
+  >
+    @if (selectedValueTemplate) {
+      <ng-template #selectedItem let-value>
+        <ng-container
+          *ngTemplateOutlet="selectedValueTemplate; context: { $implicit: value }"
+        ></ng-container>
+      </ng-template>
+    }
+    <ng-template #item let-option>
+      @if (itemTemplate) {
+        <ng-container
+          *ngTemplateOutlet="itemTemplate; context: { $implicit: option }"
+        ></ng-container>
+      } @else {
+        <span>{{ optionLabelOf(option) }}</span>
+      }
+    </ng-template>
+  </p-select>
+  <p-multiSelect
+    *ngIf="multiple"
+    [options]="options"
+    [(ngModel)]="value"
+    (ngModelChange)="onModelChange($event)"
+    [filter]="filter"
+    [placeholder]="resolvedPlaceholder"
+    [disabled]="disabled"
+    [optionLabel]="labelField"
+    [optionValue]="valueField"
+    [display]="display"
+    [showClear]="shouldShowClearMulti()"
+    (onPanelShow)="onPanelShow()"
+    (onPanelHide)="onPanelHide()"
+    (onFilter)="onFilterEvent($event)"
+    [appendTo]="appendTo"
+    [filterBy]="filterBy"
+    [selectedItemsLabel]="t('common.selectedItems')"
+    [maxSelectedLabels]="maxSelectedLabels"
+    [showHeader]="showHeader"
+    [panelStyleClass]="panelStyleClass"
+    [styleClass]="
+      'w-full' +
+      (shouldShowClearMulti() ? ' cd-filled' : ' cd-empty') +
+      (styleClass ? ' ' + styleClass : '')
+    "
+    [panelStyle]="panelStyle"
+  >
+    <ng-template #item let-option>
+      @if (itemTemplate) {
+        <ng-container
+          *ngTemplateOutlet="itemTemplate; context: { $implicit: option }"
+        ></ng-container>
+      } @else {
+        <span>{{ optionLabelOf(option) }}</span>
+      }
+    </ng-template>
+    @if (selectedItemsTemplate) {
+      <ng-template #selecteditems let-value>
+        <ng-container
+          *ngTemplateOutlet="selectedItemsTemplate; context: { $implicit: value }"
+        ></ng-container>
+      </ng-template>
+    }
+  </p-multiSelect>
+  <app-message-error-custom
+    *ngIf="form && controlName"
+    [form]="form"
+    [controlName]="controlName"
+    [label]="label"
+  ></app-message-error-custom>
+</div>

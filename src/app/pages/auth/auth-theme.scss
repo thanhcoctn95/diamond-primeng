@@ -1,0 +1,327 @@
+@use "sass:list";
+/*
+ * Kiểu chữ / nút / badge của các trang full-page (auth + landing) — dựng lại theo quan sát Diamond.
+ * Tất cả đều có tiền tố `lp-` để không đụng các class cùng tên trong layout.scss (title-h6, body-small…).
+ * Đặt trong @layer components để utility Tailwind (text-left, w-full, bg-red-600…) ghi đè được như Diamond.
+ * Nạp bằng ViewEncapsulation.None ở các component trong pages/auth (Angular tự khử trùng lặp).
+ */
+
+$lp-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+$ff-title: 'cv01', 'cv02', 'cv03', 'cv04', 'cv07', 'cv09', 'cv05', 'cv10', 'cv11';
+$ff-body: 'cv09', 'cv03', 'cv02', 'dlig', 'cv06', 'cv01', 'liga' 0, 'calt' 0;
+$ff-label: 'cv11', 'cv10', 'cv09', 'cv07', 'cv05', 'cv04', 'cv03', 'cv02', 'cv01';
+
+// name: (font-size, line-height, weight, color, dark-color | null, center?, features)
+$lp-type: (
+  title-h1: (4.5rem, 1.25, 600, var(--p-surface-900), var(--p-surface-0), true, $ff-title),
+  title-h2: (4rem, 1, 600, var(--p-surface-950), var(--p-surface-0), true, $ff-title),
+  title-h3: (3.5rem, 1.25, 600, var(--p-surface-900), var(--p-surface-0), true, $ff-title),
+  title-h4: (2.85rem, 1.25, 600, var(--p-surface-900), var(--p-surface-0), true, $ff-title),
+  title-h5: (2.25rem, 1.375, 500, var(--p-surface-950), var(--p-surface-0), true, $ff-title),
+  title-h6: (1.875rem, 2.25rem, 500, var(--p-surface-950), var(--p-surface-0), true, $ff-title),
+  title-h7: (1.5rem, 2rem, 500, var(--p-surface-950), var(--p-surface-0), true, $ff-body),
+  label-large: (1.25rem, 1.75rem, 500, var(--p-surface-950), var(--p-surface-0), false, $ff-label),
+  label-medium: (1.125rem, 1.75rem, 500, var(--p-surface-950), var(--p-surface-0), false, $ff-label),
+  label-small: (1rem, 1.5rem, 500, var(--p-surface-500), null, true, $ff-label),
+  label-xsmall: (0.875rem, 1.25rem, 500, var(--p-surface-500), null, true, $ff-label),
+  body-large: (1.25rem, 1.75rem, null, var(--p-surface-500), null, true, $ff-body),
+  body-medium: (1.125rem, 1.75rem, null, var(--p-surface-500), null, true, $ff-body),
+  body-small: (1rem, 1.5rem, null, var(--p-surface-500), null, true, $ff-body),
+  body-xsmall: (0.875rem, 1.25rem, null, var(--p-surface-500), null, true, $ff-body),
+);
+
+@mixin lp-type-rules($prefix) {
+  @each $name, $v in $lp-type {
+    .#{$prefix}lp-#{$name} {
+      @if list.nth($v, 6) {
+        text-align: center;
+      }
+      font-family: InterDisplay, sans-serif;
+      font-size: list.nth($v, 1);
+      line-height: list.nth($v, 2);
+      @if list.nth($v, 3) {
+        font-weight: list.nth($v, 3);
+      }
+      color: list.nth($v, 4);
+      font-feature-settings: list.nth($v, 7);
+    }
+    @if list.nth($v, 5) {
+      .app-dark .#{$prefix}lp-#{$name} {
+        color: list.nth($v, 5);
+      }
+    }
+  }
+}
+
+@layer components {
+  @include lp-type-rules('');
+
+  @each $bp, $w in $lp-breakpoints {
+    @media (min-width: $w) {
+      @include lp-type-rules('#{$bp}\\:');
+    }
+  }
+
+  .lp-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: calc(var(--spacing) * 248);
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  @media (min-width: 768px) {
+    .lp-container {
+      max-width: calc(var(--spacing) * 280);
+    }
+  }
+  @media (min-width: 1200px) {
+    .lp-container {
+      max-width: calc(var(--spacing) * 340);
+    }
+  }
+
+  .lp-badge {
+    margin-inline: auto;
+    width: fit-content;
+    border-radius: 9999px;
+    border: 1px solid var(--p-surface-200);
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3.5);
+    text-align: center;
+    font-family: InterDisplay, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-feature-settings: $ff-body;
+    color: var(--p-surface-950);
+  }
+  .app-dark .lp-badge {
+    border-color: var(--p-surface-800);
+    color: var(--p-surface-0);
+  }
+
+  .lp-body-button {
+    display: inline-block;
+    width: 8.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--p-primary-600);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3.5);
+    text-align: center;
+    font-weight: 400;
+    color: var(--p-surface-0);
+    font-feature-settings: $ff-label;
+    cursor: pointer;
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background-color: var(--p-primary-500);
+    }
+  }
+
+  .lp-social-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: 0.5rem;
+    border: 1px solid var(--p-surface-200);
+    padding-block: calc(var(--spacing) * 2);
+    text-align: center;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--p-surface-700);
+    font-family: InterDisplay, sans-serif;
+    font-feature-settings: 'cv08', $ff-body;
+    box-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+    cursor: pointer;
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background-color: var(--p-surface-100);
+    }
+  }
+  .app-dark .lp-social-button {
+    border-color: var(--p-surface-800);
+    color: var(--p-surface-200);
+
+    &:hover {
+      background-color: var(--p-surface-800);
+    }
+  }
+
+  /* Logo VAPG thay cho logo chữ "DIAMOND" (152×32) của Diamond. */
+  .lp-logo .app-name {
+    font-size: 1.75rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--p-surface-900);
+  }
+  .app-dark .lp-logo .app-name {
+    color: var(--p-surface-0);
+  }
+
+  /* Ảnh lưới nền (SVG lớn) vẽ bằng mask + gradient để đổi màu theo theme. */
+  .lp-grid-mask {
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  .lp-logo-mask {
+    display: block;
+    height: 100%;
+    background-color: var(--p-surface-500);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  .lp-animate-float {
+    animation: lp-float 3.5s ease-in-out infinite;
+  }
+  .lp-animate-wiggle {
+    animation: lp-wiggle 3.5s ease-in-out infinite;
+  }
+  .lp-animate-infinite-scroll {
+    animation: lp-infinite-scroll 25s linear infinite;
+  }
+
+}
+
+@keyframes lp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.005);
+  }
+}
+
+@keyframes lp-wiggle {
+  0%,
+  30%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  20% {
+    transform: rotate(-1deg);
+  }
+  15%,
+  25% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes lp-infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* FAQ (p-accordion) — ghi đè style PrimeNG như các class `!` của Diamond. */
+.lp-faq {
+  .p-accordionpanel {
+    border-color: var(--p-surface-200) !important;
+  }
+  .p-accordionpanel:last-child {
+    border-width: 0 !important;
+  }
+  .p-accordionheader {
+    padding: 1.5rem !important;
+    background: transparent !important;
+    transition: all 0.2s !important;
+
+    &:hover {
+      opacity: 0.7;
+    }
+    &.lp-faq-active {
+      padding-bottom: 1rem !important;
+    }
+  }
+  .p-accordionheader-toggle-icon {
+    color: var(--p-surface-950) !important;
+    font-size: 1.25rem !important;
+  }
+  .p-accordioncontent-content {
+    background: transparent !important;
+    padding: 0 1.5rem 1.5rem !important;
+  }
+}
+.app-dark .lp-faq {
+  .p-accordionpanel {
+    border-color: var(--p-surface-800) !important;
+  }
+  .p-accordionheader-toggle-icon {
+    color: var(--p-surface-0) !important;
+  }
+}
+
+
+/* Logo VAPG cao 32px như logo Diamond (layout.scss đặt 2rem = 28px). */
+.lp-logo .logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+/* Biến thể md:lp-container phải thắng max-w-md (utility) như `md:landing-container` của Diamond. */
+@layer utilities {
+  @media (min-width: 768px) {
+    .md\:lp-container {
+      margin-inline: auto;
+      width: 100%;
+      max-width: calc(var(--spacing) * 280);
+      padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+  @media (min-width: 1200px) {
+    .md\:lp-container {
+      max-width: calc(var(--spacing) * 340);
+    }
+  }
+
+}
+
+/* Không đặt trong layer: phải thắng `.pi { font-size }` của primeicons. */
+  /* Nút bánh răng cố định giữa mép phải (configurator của trang full-page). */
+  .lp-config-button {
+    display: block;
+    position: fixed;
+    width: 3rem;
+    height: 3rem;
+    line-height: 3rem;
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+    text-align: center;
+    top: 50%;
+    right: 0;
+    margin-top: -1.5rem;
+    border: none;
+    border-radius: var(--p-content-border-radius) 0 0 var(--p-content-border-radius);
+    transition: background-color 0.2s;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: -0.25rem 0 1rem rgba(0, 0, 0, 0.15);
+    font-size: 1rem;
+
+    i {
+      font-size: 2rem;
+      line-height: inherit;
+      transform: rotate(0deg);
+      transition: transform 1s;
+    }
+
+    &:hover {
+      background: var(--p-primary-400);
+    }
+  }

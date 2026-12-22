@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@source "../app";
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme {
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-2xl: 1920px;
+}
+/*
+ * Typography của Diamond — khai báo đúng như bản gốc: nằm trong layer utilities của Tailwind
+ * (utility khác như text-left / leading-* vẫn ghi đè được), có text-align: center ở hầu hết class
+ * và font-feature-settings (cv01…cv11) của InterDisplay.
+ */
+@utility title-h2 { text-align: center; line-height: 1; font-weight: 600; color: var(--p-surface-950); font-size: 4rem; font-family: InterDisplay, sans-serif; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility title-h3 { text-align: center; line-height: 1.25; font-weight: 600; color: var(--p-surface-900); font-size: 3.5rem; font-family: InterDisplay, sans-serif; font-feature-settings: "cv07", "cv01", "cv02", "cv03", "cv04", "cv09", "cv05", "cv10", "cv11"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility title-h4 { text-align: center; line-height: 1.25; font-weight: 600; color: var(--p-surface-900); font-size: 2.85rem; font-family: InterDisplay, sans-serif; font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv07", "cv09", "cv05", "cv10", "cv11"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility title-h5 { text-align: center; font-size: 2.25rem; line-height: 1.375; font-weight: 500; color: var(--p-surface-950); font-family: InterDisplay, sans-serif; font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv07", "cv09", "cv05", "cv10", "cv11"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility title-h6 { text-align: center; font-size: 1.875rem; line-height: var(--tw-leading, calc(2.25 / 1.875)); font-weight: 500; color: var(--p-surface-950); font-family: InterDisplay, sans-serif; font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv07", "cv09", "cv05", "cv10", "cv11"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility title-h7 { text-align: center; font-size: 1.5rem; line-height: var(--tw-leading, calc(2 / 1.5)); font-weight: 500; color: var(--p-surface-950); font-family: InterDisplay, sans-serif; font-feature-settings: "cv09", "cv03", "cv02", "dlig", "cv06", "cv01", "liga" 0, "calt" 0; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility label-large { font-size: 1.25rem; line-height: var(--tw-leading, calc(1.75 / 1.25)); font-weight: 500; color: var(--p-surface-950); font-family: InterDisplay, sans-serif; font-feature-settings: "cv01", "cv02", "cv05", "cv04", "cv03", "cv07", "cv09", "cv10", "cv11"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility label-medium { font-size: 1.125rem; line-height: var(--tw-leading, calc(1.75 / 1.125)); font-weight: 500; color: var(--p-surface-950); font-family: InterDisplay, sans-serif; font-feature-settings: "cv11", "cv10", "cv09", "cv07", "cv05", "cv04", "cv03", "cv02", "cv01"; &:where(.app-dark, .app-dark *) { color: var(--p-surface-0); } }
+@utility label-small { text-align: center; font-size: 1rem; line-height: var(--tw-leading, 1.5); font-weight: 500; color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv11", "cv10", "cv09", "cv07", "cv05", "cv04", "cv03", "cv02", "cv01"; }
+@utility label-xsmall { text-align: center; font-size: 0.875rem; line-height: var(--tw-leading, calc(1.25 / 0.875)); font-weight: 500; color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv07", "cv11", "cv09", "cv10", "cv05"; }
+@utility body-large { text-align: center; font-size: 1.25rem; line-height: var(--tw-leading, calc(1.75 / 1.25)); color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv09", "cv03", "cv02", "dlig", "cv06", "cv01", "liga" 0, "calt" 0; }
+@utility body-medium { text-align: center; font-size: 1.125rem; line-height: var(--tw-leading, calc(1.75 / 1.125)); color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv09", "cv03", "cv02", "dlig", "cv06", "cv01", "liga" 0, "calt" 0; }
+@utility body-small { text-align: center; font-size: 1rem; line-height: var(--tw-leading, 1.5); color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv09", "cv03", "cv02", "dlig", "cv06", "cv01", "liga" 0, "calt" 0; }
+@utility body-xsmall { text-align: center; font-size: 0.875rem; line-height: var(--tw-leading, calc(1.25 / 0.875)); color: var(--p-surface-500); font-family: InterDisplay, sans-serif; font-feature-settings: "cv09", "cv03", "cv02", "dlig", "cv06", "cv01", "liga" 0, "calt" 0; }
+@utility body-button { border-radius: 0.5rem; background-color: var(--p-primary-600); padding-inline: 0.875rem; padding-block: 0.5rem; text-align: center; font-weight: 400; color: var(--p-surface-0); transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); width: 8.5rem; font-feature-settings: "cv11", "cv10", "cv09", "cv07", "cv05", "cv04", "cv03", "cv02", "cv01"; &:hover { background-color: var(--p-primary-500); } }

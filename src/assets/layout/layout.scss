@@ -1,0 +1,246 @@
+/* ---------- Font InterDisplay (giống Diamond) ---------- */
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/inter-display/InterDisplay-Light.otf') format('opentype'); }
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-display/InterDisplay-Regular.otf') format('opentype'); }
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-display/InterDisplay-Medium.otf') format('opentype'); }
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-display/InterDisplay-SemiBold.otf') format('opentype'); }
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-display/InterDisplay-Bold.otf') format('opentype'); }
+@font-face { font-family: InterDisplay; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/inter-display/InterDisplay-ExtraBold.otf') format('opentype'); }
+
+/* =========================================================
+   Khung layout kiểu Diamond.
+   Kiểu menu:  layout-static | overlay | slim | compact | reveal | drawer | horizontal
+   Theme menu: layout-sidebar-light | dark | primary
+   Kiểu card:  layout-card-transparent | filled
+   ========================================================= */
+
+:root {
+  --sidebar-width: 17rem;
+  --slim-width: 7rem;
+  --compact-width: 5rem;
+  --reveal-width: 5rem;
+  --drawer-width: 4.5rem;
+  --drawer-expanded-width: 16rem;
+  --topbar-height: 4.1rem;
+  --horizontal-height: 4.9rem;
+  --content-padding: 2rem;
+  --sidebar-radius: 1.5rem;
+  --card-radius: 1rem;
+  --popup-shadow: 0px 56px 16px 0px rgba(0, 0, 0, 0), 0px 36px 14px 0px rgba(0, 0, 0, 0.01), 0px 20px 12px 0px rgba(0, 0, 0, 0.02),
+    0px 9px 9px 0px rgba(0, 0, 0, 0.03), 0px 2px 5px 0px rgba(0, 0, 0, 0.04);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* line-height normal (không phải 1.5 của Tailwind preflight) → nút/ô nhập cao 32px; đo thực tế khớp Diamond hơn 1.2 */
+html {
+  font-size: 14px;
+  line-height: normal;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* Diamond dùng font InterDisplay (rsms/inter, SIL OFL — xem public/fonts/inter-display/LICENSE.txt) */
+  font-family: InterDisplay, Helvetica, Arial, sans-serif;
+  background: var(--p-surface-0);
+  color: var(--p-surface-700);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Diamond: ảnh không bị co theo khung (ghi đè max-width:100% của Tailwind preflight) */
+img {
+  max-width: none !important;
+}
+
+.app-dark body {
+  background: var(--p-surface-950);
+  color: var(--p-surface-300);
+}
+
+/* Reset a / h1-h6 / p do Tailwind preflight đảm nhận (trong @layer base) để class tiện ích như mt-* hay text-primary vẫn có hiệu lực. */
+
+/* Typography (title-h*, label-*, body-*) khai báo bằng @utility trong assets/tailwind.css như Diamond. */
+
+/* Override bù khác biệt PrimeNG 21 → 22: xem assets/layout/_primeng-v22-compat.scss */
+
+.border-surface { border-color: var(--p-content-border-color); }
+.hover\:bg-emphasis:hover { background: var(--p-content-hover-background); }
+
+/* ---------- Card ---------- */
+.card {
+  border: 1px solid var(--p-content-border-color);
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  background: transparent;
+}
+
+.layout-card-filled .card {
+  background: var(--p-surface-50);
+}
+
+.app-dark .layout-card-filled .card {
+  background: var(--p-surface-900);
+}
+
+/* ---------- Logo (app-logo) ---------- */
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.logo-mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  display: block;
+
+  &.small {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .logo-stop-1 { stop-color: var(--p-primary-400); }
+  .logo-stop-2 { stop-color: var(--p-primary-700); }
+  .logo-stroke { fill: none; stroke: var(--p-primary-contrast-color); stroke-width: 3.6; stroke-linecap: round; }
+  .logo-fg-soft { opacity: 0.7; }
+}
+
+/* Logo trong khung layout: thay cho <img> của Diamond → svg lấp đầy kích thước do layout đặt (.logo-image 2rem, footer 1.5rem…) */
+.app-logo.logo-image,
+.app-logo.mobile-logo,
+.app-logo.horizontal-logo,
+.app-logo.footer-logo-image {
+  flex-shrink: 0;
+
+  .logo-mark {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.app-logo.horizontal-logo {
+  width: 2rem;
+}
+
+/* menu primary: nền logo trắng, chữ V màu primary */
+.layout-sidebar-primary .sidebar-header {
+  .logo-stop-1, .logo-stop-2 { stop-color: #ffffff; }
+  .logo-stroke { stroke: var(--p-primary-700); }
+}
+
+/* popover thông báo / tài khoản */
+.topbar-popover.p-popover {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--popup-shadow);
+  margin-top: 0.5rem;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  .p-popover-content {
+    padding: 0;
+  }
+}
+
+/* ---------- Search ---------- */
+.search-container.p-dialog {
+  border-radius: 1rem;
+
+  .p-dialog-content {
+    padding: 2rem;
+    border-radius: 1rem;
+  }
+
+  .search-input {
+    padding: 0.6rem 1rem 0.6rem 3rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Configurator ---------- */
+.config-label {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--p-text-muted-color);
+}
+
+.config-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  i {
+    color: #ffffff;
+    font-size: 0.75rem;
+  }
+}
+
+.app-dark .config-swatch[title='noir'] i {
+  color: var(--p-surface-950);
+}
+
+/* ---------- Dashboard widgets ---------- */
+:root {
+  --meter-ink: var(--p-surface-950);
+}
+
+.app-dark {
+  --meter-ink: var(--p-surface-0);
+}
+
+.period-select.p-select {
+  border-radius: 0.5rem;
+  padding-right: 0.375rem;
+
+  .p-select-label {
+    padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--p-surface-950);
+  }
+
+  .p-select-dropdown {
+    width: 0.75rem;
+    color: var(--p-surface-950);
+
+    svg {
+      width: 0.75rem;
+    }
+  }
+}
+
+.app-dark .period-select.p-select .p-select-label,
+.app-dark .period-select.p-select .p-select-dropdown {
+  color: var(--p-surface-0);
+}
+
+.see-all-button.p-button {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 0.25rem;
+  color: var(--p-surface-950);
+}
+
+.app-dark .see-all-button.p-button {
+  color: var(--p-surface-0);
+}
+

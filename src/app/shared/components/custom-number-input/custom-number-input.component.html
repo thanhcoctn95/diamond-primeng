@@ -1,0 +1,47 @@
+<div class="custom-number-input-wrapper">
+  @if (label) {
+    <label [for]="id" [class]="labelClass">
+      {{ label }}
+      @if (required) {
+        <span class="text-red-500 ml-1">*</span>
+      }
+    </label>
+  }
+  <p-inputnumber
+    [inputId]="id"
+    [(ngModel)]="value"
+    (ngModelChange)="onModelChange($event)"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [min]="min !== null ? min : undefined"
+    [max]="max !== null ? max : undefined"
+    [step]="step"
+    [showButtons]="showButtons"
+    [useGrouping]="useGrouping"
+    [minFractionDigits]="
+      minFractionDigits !== null ? minFractionDigits : undefined
+    "
+    [maxFractionDigits]="
+      maxFractionDigits !== null ? maxFractionDigits : undefined
+    "
+    [prefix]="prefix"
+    [mode]="currency ? 'currency' : 'decimal'"
+    [currency]="currency || undefined"
+    [fluid]="fluid"
+    [suffix]="suffix"
+    [locale]="resolvedLocale"
+    [ngClass]="{ 'ng-invalid ng-dirty': isInvalid }"
+    [styleClass]="'w-full ' + styleClass"
+    (onBlur)="onBlur($event)"
+    (onFocus)="onFocus($event)"
+  ></p-inputnumber>
+  @if (form && controlName) {
+    <app-message-error-custom
+      [form]="form"
+      [controlName]="controlName"
+    ></app-message-error-custom>
+  }
+  @if (errorMessage && (!form || !controlName)) {
+    <small class="text-red-500 text-xs mt-1">{{ errorMessage }}</small>
+  }
+</div>

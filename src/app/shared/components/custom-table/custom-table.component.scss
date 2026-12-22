@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+// Paginator: tất cả float right, text report đứng trước
+// (config.paginatorAlign = 'center' -> host class .ct-paginator-center keeps PrimeNG's centered paginator)
+:host(:not(.ct-paginator-center)) ::ng-deep .p-paginator {
+  justify-content: flex-end !important;
+
+  .p-paginator-content-end {
+    order: -1;
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+}
+
+:host {
+
+  ::ng-deep {
+    // Column resize handle styles
+    .p-datatable-resizable {
+      > .p-datatable-table-container > table > thead > tr > th {
+        position: relative;
+      }
+    }
+
+    .p-datatable-column-resizer {
+      display: block !important;
+      position: absolute !important;
+      top: 0 !important;
+      right: 0 !important;
+      width: 8px !important;
+      height: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      cursor: col-resize !important;
+      background: transparent !important;
+      z-index: 10 !important;
+
+      &:hover {
+        background: var(--p-primary-color, #3b82f6) !important;
+        opacity: 0.3;
+      }
+    }
+
+    // Resize helper line
+    .p-datatable-column-resize-helper {
+      width: 2px !important;
+      background: var(--p-primary-color, #3b82f6) !important;
+      z-index: 10 !important;
+    }
+
+    // Sticky action column (right side) - CSS sticky with explicit backgrounds
+    .sticky-action-column {
+      position: sticky !important;
+      right: 0 !important;
+      z-index: 2 !important;
+      background: var(--p-datatable-row-background, #ffffff) !important;
+      box-shadow: -2px 0 4px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    thead .sticky-action-column {
+      background: var(--p-datatable-header-cell-background, #f8fafc) !important;
+      z-index: 3 !important;
+    }
+
+    tbody tr:hover .sticky-action-column {
+      background: var(--p-datatable-row-hover-background, #f1f5f9) !important;
+    }
+
+    // Sticky selection column (left side) - CSS-based sticky
+    .sticky-selection-column {
+      position: sticky !important;
+      left: 0 !important;
+      z-index: 2 !important;
+      background: inherit !important;
+      box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    // Ensure header sticky columns have proper background
+    thead .sticky-selection-column {
+      background: var(--p-datatable-header-cell-background, #f8fafc) !important;
+      z-index: 3 !important;
+    }
+
+    // Ensure body sticky columns have proper background
+    tbody .sticky-selection-column {
+      background: var(--p-datatable-row-background, #ffffff) !important;
+    }
+
+    // Row hover state for sticky columns
+    tbody tr:hover .sticky-selection-column {
+      background: var(--p-datatable-row-hover-background, #f1f5f9) !important;
+    }
+
+    // Clickable cell support
+    td.cell-clickable {
+      cursor: pointer;
+
+      span {
+        color: var(--p-primary-color, #3b82f6);
+      }
+
+      &:hover span {
+        text-decoration: underline;
+      }
+    }
+
+  }
+}
+
+// Auto-hide scrollbars (show on hover). config.nativeScrollbar = true keeps the browser default.
+:host(:not(.ct-native-scrollbar)) ::ng-deep {
+  .p-datatable {
+    .p-datatable-table-container,
+    .p-datatable-wrapper {
+      // Default: completely hide scrollbar
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+
+      // Webkit (Chrome, Safari, Edge)
+      &::-webkit-scrollbar {
+        height: 0 !important;
+        width: 0 !important;
+        background: transparent !important;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: transparent !important;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent !important;
+      }
+
+      // Show scrollbar only on hover
+      &:hover {
+        &::-webkit-scrollbar {
+          height: 8px !important;
+          width: 8px !important;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: rgba(0, 0, 0, 0.2) !important;
+          border-radius: 4px;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.4) !important;
+          }
+        }
+
+        &::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.05) !important;
+        }
+      }
+
+      // Firefox
+      scrollbar-width: none !important;
+
+      &:hover {
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+      }
+    }
+  }
+}
+
+// PrimeNG 21.1 does not put .p-datatable-paginator-bottom on the bottom paginator,
+// so its border (and the gridlines variant 0 1px 1px) is missing. Restore it.
+:host ::ng-deep .p-datatable > .p-paginator:not(.p-datatable-paginator-bottom):last-child {
+  border-color: var(--p-datatable-paginator-bottom-border-color);
+  border-style: solid;
+  border-width: var(--p-datatable-paginator-bottom-border-width);
+}
+
+:host ::ng-deep .p-datatable-gridlines > .p-paginator:not(.p-datatable-paginator-bottom):last-child {
+  border-width: 0 1px 1px 1px;
+}
+
+// Paginator căn giữa (như Diamond): bỏ ô content-end rỗng — nó có margin-left:auto nên đẩy các nút trang lệch trái.
+:host ::ng-deep .p-paginator-content-end:not(:has(*)) {
+  display: none;
+}

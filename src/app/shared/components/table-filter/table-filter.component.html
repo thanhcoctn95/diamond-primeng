@@ -1,0 +1,349 @@
+<div class="table-filter-container" [ngClass]="config.filterContainerClass">
+  <!-- HORIZONTAL LAYOUT -->
+  <ng-container *ngIf="isHorizontalLayout(); else verticalLayout">
+    <div class="flex flex-row flex-wrap gap-3 items-end">
+      <!-- Filter Fields -->
+      <ng-container *ngFor="let filter of config.filters">
+        <div
+          class="filter-field"
+          [ngClass]="filter.containerClass || 'min-w-[180px] max-w-[240px]'"
+        >
+          <!-- Text Input -->
+          <app-custom-input
+            *ngIf="filter.type === 'text'"
+            [id]="filter.key"
+            [label]="filter.label"
+            [placeholder]="filter.placeholder || ''"
+            [maxlength]="filter.maxLength || 255"
+            [disabled]="isFilterDisabled(filter)"
+            [(ngModel)]="filterValues[filter.key]"
+            (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+          ></app-custom-input>
+
+          <!-- Select Dropdown (Single) -->
+          <app-custom-dropdown
+            *ngIf="filter.type === 'select'"
+            [id]="filter.key"
+            [label]="filter.label"
+            [placeholder]="filter.placeholder || 'Ch\u1ECDn'"
+            [options]="getDropdownOptions(filter)"
+            [labelField]="filter.dropdownConfig?.optionLabel || 'label'"
+            [valueField]="filter.dropdownConfig?.optionValue || 'value'"
+            [filter]="filter.dropdownConfig?.filter || false"
+            [showClear]="filter.dropdownConfig?.showClear !== false"
+            [disabled]="isFilterDisabled(filter)"
+            [multiple]="false"
+            [(ngModel)]="filterValues[filter.key]"
+            (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+            (onFilter)="filter.onSearch ? filter.onSearch($event) : null"
+          ></app-custom-dropdown>
+
+          <!-- Multi Select -->
+          <app-custom-dropdown
+            *ngIf="filter.type === 'multiSelect'"
+            [id]="filter.key"
+            [label]="filter.label"
+            [placeholder]="filter.placeholder || 'Ch\u1ECDn'"
+            [options]="getDropdownOptions(filter)"
+            [labelField]="filter.dropdownConfig?.optionLabel || 'label'"
+            [valueField]="filter.dropdownConfig?.optionValue || 'value'"
+            [filter]="filter.dropdownConfig?.filter || false"
+            [showClear]="filter.dropdownConfig?.showClear !== false"
+            [disabled]="isFilterDisabled(filter)"
+            [multiple]="true"
+            [(ngModel)]="filterValues[filter.key]"
+            (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+            (onFilter)="filter.onSearch ? filter.onSearch($event) : null"
+          ></app-custom-dropdown>
+
+          <!-- Date Picker -->
+          <app-custom-date
+            *ngIf="filter.type === 'date'"
+            [id]="filter.key"
+            [label]="filter.label"
+            [placeholder]="filter.placeholder || 'Ch\u1ECDn ng\u00E0y'"
+            [disabled]="isFilterDisabled(filter)"
+            [showIcon]="true"
+            [(ngModel)]="filterValues[filter.key]"
+            (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+          ></app-custom-date>
+
+          <!-- Checkbox -->
+          <app-custom-checkbox
+            *ngIf="filter.type === 'checkbox'"
+            [id]="filter.key"
+            [label]="filter.label"
+            [disabled]="isFilterDisabled(filter)"
+            [(ngModel)]="filterValues[filter.key]"
+            (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+          ></app-custom-checkbox>
+
+          <!-- Tree Select -->
+          <app-custom-tree-select
+            *ngIf="filter.type === 'treeSelect'"
+            [label]="filter.label"
+            [placeholder]="filter.placeholder || 'Ch\u1ECDn'"
+            [options]="getDropdownOptions(filter)"
+            [display]="'chip'"
+            [selectionMode]="'checkbox'"
+            [(model)]="filterValues[filter.key]"
+            (modelChange)="onFilterValueChange(filter.key, $event, filter)"
+          ></app-custom-tree-select>
+
+          <!-- Custom Component -->
+          <div *ngIf="filter.customComponent">
+            <ng-container
+              *ngComponentOutlet="filter.customComponent"
+            ></ng-container>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Inline Controls -->
+      <div *ngIf="config.controls?.length" class="flex gap-2 items-end">
+        <app-custom-button
+          *ngFor="let control of config.controls"
+          [hidden]="!isControlVisible(control)"
+          [label]="control.label || ''"
+          [icon]="getControlIcon(control)"
+          [severity]="control.severity || 'primary'"
+          [outlined]="control.outlined || false"
+          [text]="control.text || false"
+          [raised]="control.raised || false"
+          [rounded]="control.rounded || false"
+          [disabled]="isControlDisabled(control)"
+          [tooltip]="control.tooltip || getControlLabel(control)"
+          (clicked)="onControlClick(control)"
+        ></app-custom-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- VERTICAL LAYOUT (default) -->
+  <ng-template #verticalLayout>
+    <!-- Controls on top (if configured) -->
+    <div
+      *ngIf="config.showControlsOnTop && config.controls?.length"
+      class="filter-controls-top mb-3"
+      [ngClass]="config.controlContainerClass || 'flex gap-2 flex-wrap'"
+    >
+      <app-custom-button
+        *ngFor="let control of config.controls"
+        [hidden]="!isControlVisible(control)"
+        [label]="control.label || ''"
+        [icon]="getControlIcon(control)"
+        [severity]="control.severity || 'primary'"
+        [outlined]="control.outlined || false"
+        [text]="control.text || false"
+        [raised]="control.raised || false"
+        [rounded]="control.rounded || false"
+        [disabled]="isControlDisabled(control)"
+        [tooltip]="control.tooltip || getControlLabel(control)"
+        [styleClass]="
+          config.controlContainerClass?.includes('flex-col') ? 'w-full' : ''
+        "
+        (clicked)="onControlClick(control)"
+      >
+      </app-custom-button>
+    </div>
+
+    <!-- Filter Fields -->
+    <div
+      class="filter-fields flex flex-col gap-4"
+      *ngIf="config.filters?.length"
+    >
+      <div *ngFor="let filter of config.filters" class="filter-field w-full">
+        <!-- Text Input -->
+        <app-custom-input
+          *ngIf="filter.type === 'text'"
+          [id]="filter.key"
+          [label]="filter.label"
+          [placeholder]="filter.placeholder || ''"
+          [maxlength]="filter.maxLength || 255"
+          [disabled]="isFilterDisabled(filter)"
+          [(ngModel)]="filterValues[filter.key]"
+          (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+        >
+        </app-custom-input>
+
+        <!-- Select Dropdown (Single) -->
+        <app-custom-dropdown
+          *ngIf="filter.type === 'select'"
+          [id]="filter.key"
+          [label]="filter.label"
+          [placeholder]="filter.placeholder || t('common.choose')"
+          [options]="getDropdownOptions(filter)"
+          [labelField]="filter.dropdownConfig?.optionLabel || 'label'"
+          [valueField]="filter.dropdownConfig?.optionValue || 'value'"
+          [filter]="filter.dropdownConfig?.filter || false"
+          [showClear]="filter.dropdownConfig?.showClear !== false"
+          [disabled]="isFilterDisabled(filter)"
+          [multiple]="false"
+          [(ngModel)]="filterValues[filter.key]"
+          (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+          (onFilter)="filter.onSearch ? filter.onSearch($event) : null"
+        >
+        </app-custom-dropdown>
+
+        <!-- Multi Select -->
+        <app-custom-dropdown
+          *ngIf="filter.type === 'multiSelect'"
+          [id]="filter.key"
+          [label]="filter.label"
+          [placeholder]="filter.placeholder || t('common.choose')"
+          [options]="getDropdownOptions(filter)"
+          [labelField]="filter.dropdownConfig?.optionLabel || 'label'"
+          [valueField]="filter.dropdownConfig?.optionValue || 'value'"
+          [filter]="filter.dropdownConfig?.filter || false"
+          [showClear]="filter.dropdownConfig?.showClear !== false"
+          [disabled]="isFilterDisabled(filter)"
+          [multiple]="true"
+          [(ngModel)]="filterValues[filter.key]"
+          (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+          (onFilter)="filter.onSearch ? filter.onSearch($event) : null"
+        >
+        </app-custom-dropdown>
+
+        <!-- Date Picker -->
+        <app-custom-date
+          *ngIf="filter.type === 'date'"
+          [id]="filter.key"
+          [label]="filter.label"
+          [placeholder]="filter.placeholder || t('common.chooseDate')"
+          [disabled]="isFilterDisabled(filter)"
+          [showIcon]="true"
+          [(ngModel)]="filterValues[filter.key]"
+          (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+        >
+        </app-custom-date>
+
+        <!-- Date Range (Two Date Pickers) -->
+        <ng-container *ngIf="filter.type === 'dateRange'">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <app-custom-date
+                [id]="filter.key + '_from'"
+                [label]="filter.label"
+                [placeholder]="filter.placeholder || t('common.fromDate')"
+                [disabled]="isFilterDisabled(filter)"
+                [showIcon]="true"
+                [(ngModel)]="filterValues[filter.key]"
+                (ngModelChange)="
+                  onFilterValueChange(filter.key, $event, filter)
+                "
+              >
+              </app-custom-date>
+            </div>
+            <div *ngIf="filter.label2">
+              <app-custom-date
+                [id]="filter.key + '_to'"
+                [label]="filter.label2"
+                [placeholder]="filter.placeholder || t('common.toDate')"
+                [disabled]="isFilterDisabled(filter)"
+                [showIcon]="true"
+                [(ngModel)]="filterValues[filter.key + '_to']"
+                (ngModelChange)="
+                  onFilterValueChange(filter.key + '_to', $event, filter)
+                "
+              >
+              </app-custom-date>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Tree Select -->
+        <app-custom-tree-select
+          *ngIf="filter.type === 'treeSelect'"
+          [label]="filter.label"
+          [placeholder]="filter.placeholder || t('common.choose')"
+          [options]="getDropdownOptions(filter)"
+          [display]="'chip'"
+          [selectionMode]="'checkbox'"
+          [(model)]="filterValues[filter.key]"
+          (modelChange)="onFilterValueChange(filter.key, $event, filter)"
+        >
+        </app-custom-tree-select>
+
+        <!-- Checkbox -->
+        <app-custom-checkbox
+          *ngIf="filter.type === 'checkbox'"
+          [id]="filter.key"
+          [label]="filter.label"
+          [disabled]="isFilterDisabled(filter)"
+          [(ngModel)]="filterValues[filter.key]"
+          (ngModelChange)="onFilterValueChange(filter.key, $event, filter)"
+        >
+        </app-custom-checkbox>
+
+        <!-- Number Range (Two Number Inputs) -->
+        <ng-container *ngIf="filter.type === 'numberTwo'">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <app-custom-input
+                [id]="filter.key + '_from'"
+                [label]="numberFromLabel(filter)"
+                [placeholder]="filter.placeholder || ''"
+                [disabled]="isFilterDisabled(filter)"
+                type="number"
+                [(ngModel)]="filterValues[filter.key]"
+                (ngModelChange)="
+                  onFilterValueChange(filter.key, $event, filter)
+                "
+              >
+              </app-custom-input>
+            </div>
+            <div *ngIf="filter.label2">
+              <app-custom-input
+                [id]="filter.key + '_to'"
+                [label]="filter.label2"
+                [placeholder]="filter.placeholder || ''"
+                [disabled]="isFilterDisabled(filter)"
+                type="number"
+                [(ngModel)]="filterValues[filter.key + '_to']"
+                (ngModelChange)="
+                  onFilterValueChange(filter.key + '_to', $event, filter)
+                "
+              >
+              </app-custom-input>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Custom Component -->
+        <div *ngIf="filter.customComponent">
+          <ng-container
+            *ngComponentOutlet="filter.customComponent"
+          ></ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls at bottom (default) -->
+    <div
+      *ngIf="!config.showControlsOnTop && config.controls?.length"
+      class="filter-controls-bottom mt-4"
+      [ngClass]="
+        config.controlContainerClass || 'flex gap-2 flex-wrap justify-center'
+      "
+    >
+      <app-custom-button
+        *ngFor="let control of config.controls"
+        [hidden]="!isControlVisible(control)"
+        [label]="control.label || ''"
+        [icon]="getControlIcon(control)"
+        [severity]="control.severity || 'primary'"
+        [outlined]="control.outlined || false"
+        [text]="control.text || false"
+        [raised]="control.raised || false"
+        [rounded]="control.rounded || false"
+        [disabled]="isControlDisabled(control)"
+        [tooltip]="control.tooltip || getControlLabel(control)"
+        [styleClass]="
+          config.controlContainerClass?.includes('flex-col') ? 'w-full' : ''
+        "
+        (clicked)="onControlClick(control)"
+      >
+      </app-custom-button>
+    </div>
+  </ng-template>
+</div>

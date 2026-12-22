@@ -1,0 +1,52 @@
+<div [class]="wrapperClass">
+  <label *ngIf="label" [for]="id" [class]="labelClass">
+    {{ label }}
+    <span *ngIf="required" class="text-red-500">*</span>
+  </label>
+
+  <div class="relative date-wrapper" [class.date-button-mode]="buttonIcon" [class.date-plain-mode]="!buttonIcon && !showIcon">
+    <p-datepicker
+      [inputId]="id"
+      [(ngModel)]="value"
+      [showTime]="showTime"
+      [hourFormat]="hourFormat"
+      [showIcon]="buttonIcon"
+      [iconDisplay]="buttonIcon ? 'button' : iconDisplay"
+      [ariaLabel]="ariaLabel"
+      [showButtonBar]="showButtonBar"
+      [disabled]="disabled"
+      [minDate]="minDateValue"
+      [maxDate]="maxDateValue"
+      [readonlyInput]="readonlyInput"
+      [placeholder]="placeholder"
+      [dateFormat]="dynamicFormat"
+      [keepInvalid]="false"
+      styleClass="w-full"
+      appendTo="body"
+      (onFocus)="onFocus()"
+      (onBlur)="onBlur()"
+    >
+    </p-datepicker>
+
+    <!-- Default calendar icon (always visible; theme-colored) -->
+    <i *ngIf="!buttonIcon && showIcon" class="pi pi-calendar date-default-icon"></i>
+
+    <!-- Clear icon appears only when there is a value; CSS swaps on hover/focus -->
+    <button
+      *ngIf="value && !disabled && !buttonIcon && showClear"
+      type="button"
+      class="date-clear-btn absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded z-20"
+      (click)="clearDate()"
+      [attr.title]="t('common.deleteTooltip')"
+    >
+      <i class="pi pi-times text-xs"></i>
+    </button>
+  </div>
+
+  <app-message-error-custom
+    *ngIf="form && controlName"
+    [form]="form"
+    [controlName]="controlName"
+    [label]="label"
+  ></app-message-error-custom>
+</div>

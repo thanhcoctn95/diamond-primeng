@@ -1,0 +1,77 @@
+<div class="custom-tree-wrapper">
+  <!-- Label -->
+  <label
+    *ngIf="label"
+    class="block text-sm font-medium text-surface-900 dark:text-surface-0 mb-2"
+  >
+    {{ label }}
+    <span *ngIf="required" class="text-red-500 ml-1">*</span>
+  </label>
+
+  <!-- Search Input -->
+  <div *ngIf="showSearch && !readonly" class="mb-3">
+    <app-custom-input
+      [formControl]="searchControl"
+      [placeholder]="resolvedSearchPlaceholder"
+      [disabled]="disabled"
+      icon="pi pi-search"
+    />
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex items-center justify-center py-8">
+    <i class="pi pi-spin pi-spinner text-2xl text-surface-400"></i>
+    <span class="ml-2 text-surface-500">{{ resolvedLoadingMessage }}</span>
+  </div>
+
+  <!-- Tree Content -->
+  <div *ngIf="!loading" class="tree-container" [ngClass]="containerClasses">
+    <div
+      *ngIf="treeNodes.length > 0"
+      [class]="contentClass"
+      [style.max-height]="maxHeight"
+    >
+      <p-tree
+        [value]="treeNodes"
+        [selectionMode]="selectionMode"
+        [metaKeySelection]="metaKeySelection"
+        [propagateSelectionUp]="propagateSelectionUp"
+        [propagateSelectionDown]="propagateSelectionDown"
+        [class]="treeStyleClass"
+        [(selection)]="selectedNodes"
+        (selectionChange)="onSelectionChange($any($event))"
+        (onNodeSelect)="onNodeSelectEvent($event)"
+        (onNodeUnselect)="onNodeUnselectEvent($event)"
+        (onNodeExpand)="onNodeExpandEvent($event)"
+        (onNodeCollapse)="onNodeCollapseEvent($event)"
+      >
+        <!-- Custom Template -->
+        <ng-template *ngIf="hasCustomTemplate" let-node pTemplate="default">
+          <ng-container
+            *ngTemplateOutlet="
+              nodeTemplate;
+              context: { $implicit: node, node: node }
+            "
+          ></ng-container>
+        </ng-template>
+
+        <!-- Default Template -->
+        <ng-template *ngIf="!hasCustomTemplate" let-node pTemplate="default">
+          <div class="flex items-center gap-2">
+            <i [class]="getNodeIcon(node)" class="text-sm"></i>
+            <span>{{ node.label }}</span>
+          </div>
+        </ng-template>
+      </p-tree>
+    </div>
+
+    <!-- Empty State -->
+    <div
+      *ngIf="treeNodes.length === 0"
+      class="text-center py-8 text-surface-500"
+    >
+      <i class="pi pi-info-circle text-2xl mb-2 block"></i>
+      {{ resolvedEmptyMessage }}
+    </div>
+  </div>
+</div>

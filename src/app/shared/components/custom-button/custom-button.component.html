@@ -1,0 +1,27 @@
+<button
+  pButton
+  [type]="type"
+  [label]="label"
+  [icon]="icon || ''"
+  [iconPos]="iconPos"
+  [severity]="severity"
+  [size]="size"
+  [text]="text"
+  [outlined]="outlined"
+  [rounded]="rounded"
+  [raised]="raised"
+  [loading]="loading"
+  [disabled]="disabled"
+  [fluid]="fluid"
+  [attr.title]="tooltip || null"
+  [attr.aria-label]="ariaLabel || null"
+  [ngClass]="styleClass || ''"
+  [class.p-button-link]="link"
+  (click)="onClick($event)"
+  (mouseup)="mouseup.emit($event)"
+  (mousedown)="mousedown.emit($event)"
+  (mouseenter)="mouseenter.emit($event)"
+  (mouseleave)="mouseleave.emit($event)"
+>
+  <ng-content></ng-content>
+</button>

@@ -1,0 +1,55 @@
+<div class="dialog-content" [ngClass]="contentStyleClass">
+  <!-- Icon Section -->
+  <div *ngIf="icon" class="dialog-icon-container flex justify-center mb-4">
+    <i [class]="icon" [style.color]="iconColor" style="font-size: 4rem"></i>
+  </div>
+
+  <!-- Title Section -->
+  <div *ngIf="title" class="dialog-title mb-3">
+    <h3 class="text-xl font-semibold text-center m-0">{{ title }}</h3>
+  </div>
+
+  <!-- Message Section -->
+  <div *ngIf="message" class="dialog-message mb-4">
+    <p class="text-center text-color-secondary m-0" [innerHTML]="message"></p>
+  </div>
+
+  <!-- Input Section (for delete with reason) -->
+  <div *ngIf="showInput" class="dialog-input mb-4">
+    <label class="block font-medium mb-2"
+      >{{ inputLabel }}
+      <span *ngIf="inputRequired" class="text-red-500">*</span></label
+    >
+    <textarea
+      class="w-full p-3 border-1 border-round surface-border"
+      [class.border-red-500]="inputError"
+      [(ngModel)]="inputValue"
+      [placeholder]="inputPlaceholder"
+      [maxlength]="inputMaxLength"
+      rows="3"
+      (ngModelChange)="onInputChange()"
+    ></textarea>
+    <div class="flex justify-between mt-1">
+      <small *ngIf="inputError" class="text-red-500">{{ inputError }}</small>
+      <small *ngIf="!inputError">&nbsp;</small>
+      <small class="text-color-secondary"
+        >{{ inputValue.length }}/{{ inputMaxLength }}</small
+      >
+    </div>
+  </div>
+
+  <!-- Buttons Section -->
+  <div class="dialog-buttons flex justify-center gap-2 mt-4">
+    <app-custom-button
+      *ngFor="let button of buttons; let i = index"
+      [label]="button.label"
+      [icon]="button.icon || ''"
+      [severity]="button.severity"
+      [outlined]="button.outlined || false"
+      [text]="button.text || false"
+      [disabled]="isButtonDisabled(button, i)"
+      [loading]="isButtonLoading(i)"
+      (clicked)="onButtonClick(button, i)"
+    />
+  </div>
+</div>

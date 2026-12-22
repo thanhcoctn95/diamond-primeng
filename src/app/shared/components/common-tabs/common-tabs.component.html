@@ -1,0 +1,32 @@
+<div
+  class="common-tabs-container"
+  [class.common-tabs--custom]="appearance === 'custom'"
+>
+  <p-tabs [value]="activeValue" (valueChange)="onTabChange($event)">
+    <p-tablist>
+      <p-tab
+        *ngFor="let tab of tabs; let i = index"
+        [value]="i.toString()"
+        [disabled]="tab.disabled"
+        [class]="appearance === 'default' ? 'flex items-center gap-2!' : ''"
+      >
+        <i
+          *ngIf="tab.icon"
+          [class]="tab.icon + (appearance === 'default' ? '' : ' mr-2')"
+        ></i>
+        {{ tab.title }}
+      </p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel
+        *ngFor="let tab of tabs; let i = index"
+        [value]="i.toString()"
+      >
+        <ng-container
+          *ngIf="activeValue === i.toString()"
+          [ngTemplateOutlet]="tab.content"
+        ></ng-container>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</div>

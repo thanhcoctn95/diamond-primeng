@@ -1,0 +1,5 @@
+/* Global styles. tailwind.css is loaded directly via angular.json styles array */
+@use "primeicons/primeicons.css";
+@use "./layout/layout.scss";
+@use "./layout/diamond-layout";
+@use "./layout/primeng-v22-compat";

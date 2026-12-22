@@ -1,0 +1,54 @@
+.custom-tree-wrapper {
+    .tree-container {
+        background: var(--p-content-background);
+        
+        ::ng-deep .p-tree {
+            border: none;
+            background: transparent;
+            
+            .p-tree-container {
+                .p-treenode {
+                    .p-treenode-content {
+                        border-radius: 6px;
+                        transition: all 0.2s;
+                        
+                        &:hover {
+                            background: var(--p-content-hover-background);
+                        }
+                        
+                        .p-treenode-label {
+                            font-size: 0.875rem;
+                        }
+                        
+                        .p-checkbox {
+                            .p-checkbox-box {
+                                width: 1.125rem;
+                                height: 1.125rem;
+                            }
+                        }
+                    }
+                    
+                    &.p-treenode-selectable {
+                        .p-treenode-content.p-treenode-selectable:not(.p-highlight):hover {
+                            background: var(--p-content-hover-background);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    // Loading spinner
+    .pi-spinner {
+        animation: pi-spin 1s linear infinite;
+    }
+    
+    @keyframes pi-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+}

@@ -1,0 +1,46 @@
+<div class="custom-radio-group-wrapper">
+  @if (label) {
+    <label class="block text-sm font-medium mb-2">
+      {{ label }}
+      @if (required) {
+        <span class="text-red-500 ml-1">*</span>
+      }
+    </label>
+  }
+  <div
+    class="radio-options-container"
+    [ngClass]="containerClass"
+    [class.layout-horizontal]="layout === 'horizontal'"
+    [class.layout-vertical]="layout === 'vertical'"
+  >
+    @for (option of options; track trackByValue($index, option)) {
+      <div class="radio-option-item flex items-center" [class.gap-2]="!labelClass && !itemClass" [ngClass]="itemClass">
+        <p-radiobutton
+          [inputId]="name + '_' + option.value"
+          [name]="name"
+          [value]="option.value"
+          [(ngModel)]="value"
+          (ngModelChange)="onModelChange($event)"
+          [disabled]="isOptionDisabled(option)"
+          [ngClass]="{ 'ng-invalid ng-dirty': isInvalid }"
+        ></p-radiobutton>
+        <label
+          [for]="name + '_' + option.value"
+          [class]="labelClass || 'cursor-pointer text-sm'"
+          [class.opacity-50]="isOptionDisabled(option)"
+        >
+          @if (option.icon) {
+            <i [class]="option.icon + ' mr-1'"></i>
+          }
+          {{ option.label }}
+        </label>
+      </div>
+    }
+  </div>
+  @if (form && controlName) {
+    <app-message-error-custom
+      [form]="form"
+      [controlName]="controlName"
+    ></app-message-error-custom>
+  }
+</div>

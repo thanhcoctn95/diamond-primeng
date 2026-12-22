@@ -1,0 +1,416 @@
+/* app-rich-editor – giao diện giống p-editor (Quill snow) trên theme Aura */
+.app-rich-editor {
+  display: block;
+  --re-item-color: var(--p-text-muted-color);
+  --re-item-hover-color: var(--p-text-color);
+  --re-item-active-color: var(--p-primary-color);
+
+  .re-hidden {
+    display: none;
+  }
+
+  .re-toolbar {
+    position: relative;
+    box-sizing: border-box;
+    padding: 8px;
+    background: var(--p-content-background);
+    border: 1px solid var(--p-content-border-color);
+    border-top-left-radius: var(--p-content-border-radius);
+    border-top-right-radius: var(--p-content-border-radius);
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+
+    &::after {
+      clear: both;
+      content: '';
+      display: table;
+    }
+  }
+
+  .re-formats {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 15px;
+
+    &::after {
+      clear: both;
+      content: '';
+      display: table;
+    }
+  }
+
+  .re-toolbar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    float: left;
+    height: 24px;
+    width: 28px;
+    padding: 3px 5px;
+    color: var(--re-item-color);
+
+    svg {
+      float: left;
+      height: 100%;
+    }
+  }
+
+  .re-toolbar svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .re-stroke {
+    fill: none;
+    stroke: var(--re-item-color);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .re-fill {
+    fill: var(--re-item-color);
+  }
+
+  .re-thin {
+    stroke-width: 1;
+  }
+
+  .re-toolbar button:hover,
+  .re-toolbar button:focus-visible,
+  .re-picker-label:hover {
+    color: var(--re-item-hover-color);
+    .re-stroke {
+      stroke: var(--re-item-hover-color);
+    }
+    .re-fill {
+      fill: var(--re-item-hover-color);
+    }
+  }
+
+  .re-toolbar button.re-active {
+    color: var(--re-item-active-color);
+    .re-stroke {
+      stroke: var(--re-item-active-color);
+    }
+    .re-fill {
+      fill: var(--re-item-active-color);
+    }
+  }
+
+  /* ---------- Picker ---------- */
+  .re-picker {
+    position: relative;
+    display: inline-block;
+    float: left;
+    height: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--re-item-color);
+    vertical-align: middle;
+  }
+
+  .re-picker-label {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    padding-left: 8px;
+    padding-right: 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+
+    svg {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 18px;
+      margin-top: -9px;
+    }
+  }
+
+  .re-picker-text {
+    display: inline-block;
+    line-height: 22px;
+  }
+
+  .re-picker-header {
+    width: 98px;
+  }
+
+  .re-picker-font {
+    width: 108px;
+  }
+
+  .re-picker.re-expanded {
+    .re-picker-label {
+      color: var(--re-item-active-color);
+      z-index: 2;
+      .re-stroke {
+        stroke: var(--re-item-active-color);
+      }
+    }
+  }
+
+  .re-picker-options {
+    position: absolute;
+    top: 100%;
+    margin-top: -1px;
+    z-index: 3;
+    min-width: 100%;
+    white-space: nowrap;
+    display: block;
+    background: var(--p-overlay-select-background);
+    border: 1px solid var(--p-overlay-select-border-color);
+    border-radius: var(--p-overlay-select-border-radius);
+    box-shadow: var(--p-overlay-select-shadow);
+    padding: var(--p-list-padding);
+    box-sizing: border-box;
+  }
+
+  .re-picker-item {
+    cursor: pointer;
+    display: block;
+    padding: 5px 8px;
+    color: var(--p-list-option-color);
+    border-radius: var(--p-list-option-border-radius);
+
+    &:hover {
+      background: var(--p-list-option-focus-background);
+      color: var(--p-list-option-focus-color);
+    }
+
+    &.re-selected {
+      color: var(--re-item-active-color);
+    }
+  }
+
+  .re-picker-header .re-picker-item {
+    &[data-block='h1'] {
+      font-size: 2em;
+    }
+    &[data-block='h2'] {
+      font-size: 1.5em;
+    }
+    &[data-block='h3'] {
+      font-size: 1.17em;
+    }
+  }
+
+  /* icon picker (căn lề) + color picker */
+  .re-icon-picker,
+  .re-color-picker {
+    width: 28px;
+
+    .re-picker-label {
+      padding: 2px 4px;
+      svg {
+        right: 4px;
+      }
+    }
+  }
+
+  .re-icon-picker {
+    .re-picker-options {
+      padding: 4px 0;
+      min-width: auto;
+    }
+    .re-picker-item {
+      width: 24px;
+      height: 24px;
+      padding: 2px 4px;
+      box-sizing: content-box;
+
+      &.re-selected .re-stroke {
+        stroke: var(--re-item-active-color);
+      }
+    }
+  }
+
+  .re-color-picker {
+    .re-picker-options {
+      padding: 3px 5px;
+      width: 152px;
+      white-space: normal;
+    }
+    .re-picker-item {
+      float: left;
+      width: 16px;
+      height: 16px;
+      margin: 2px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 0;
+      box-sizing: border-box;
+
+      &:hover,
+      &.re-selected {
+        border-color: var(--p-text-color);
+      }
+    }
+    .re-picker-options::after {
+      clear: both;
+      content: '';
+      display: table;
+    }
+  }
+
+  /* ---------- Nội dung ---------- */
+  .re-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--p-content-background);
+    border: 1px solid var(--p-content-border-color);
+    border-top: 0;
+    border-bottom-left-radius: var(--p-content-border-radius);
+    border-bottom-right-radius: var(--p-content-border-radius);
+    overflow-wrap: break-word;
+    word-break: break-word;
+    color: var(--p-content-color);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .re-editor {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    line-height: 1.42;
+    outline: none;
+    overflow-y: auto;
+    padding: 12px 15px;
+    tab-size: 4;
+    text-align: left;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: var(--p-content-color);
+
+    > * {
+      cursor: text;
+    }
+
+    p,
+    ol,
+    ul,
+    pre,
+    blockquote,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 2em;
+      font-weight: bold;
+    }
+    h2 {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    h3 {
+      font-size: 1.17em;
+      font-weight: bold;
+    }
+
+    ol,
+    ul {
+      padding-left: 1.5em;
+    }
+    ol {
+      list-style: decimal;
+    }
+    ul {
+      list-style: disc;
+    }
+
+    a {
+      color: #06c;
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: inline;
+    }
+
+    pre {
+      background-color: #23241f;
+      color: #f8f8f2;
+      border-radius: 3px;
+      margin-bottom: 5px;
+      margin-top: 5px;
+      padding: 5px 10px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      overflow: visible;
+    }
+
+    blockquote {
+      border-left: 4px solid #ccc;
+      margin-bottom: 5px;
+      margin-top: 5px;
+      padding-left: 16px;
+    }
+
+    &.re-blank::before {
+      content: attr(data-placeholder);
+      color: rgba(0, 0, 0, 0.6);
+      font-style: italic;
+      left: 15px;
+      right: 15px;
+      pointer-events: none;
+      position: absolute;
+    }
+  }
+
+  /* Tooltip nhập link */
+  .re-tooltip {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    background: var(--p-overlay-popover-background, var(--p-content-background));
+    border: 1px solid var(--p-content-border-color);
+    box-shadow: 0 0 5px #ddd;
+    color: var(--p-text-color);
+    white-space: nowrap;
+
+    input {
+      height: 26px;
+      width: 170px;
+      margin: 0;
+      padding: 3px 5px;
+      font-size: 13px;
+      border: 1px solid var(--p-content-border-color);
+      background: transparent;
+      color: inherit;
+      outline: none;
+    }
+  }
+
+  .re-tooltip-action {
+    cursor: pointer;
+    color: var(--p-primary-color);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.app-dark .app-rich-editor .re-tooltip {
+  box-shadow: none;
+}
+
+.app-dark .app-rich-editor .re-editor.re-blank::before {
+  color: rgba(255, 255, 255, 0.6);
+}

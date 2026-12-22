@@ -1,0 +1,355 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    HRM MONO FRONTEND - ARCHITECTURE DIAGRAM                   ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          ROUTING HIERARCHY                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    / (Protected by AuthGuard)
+    ├─── /pages (lazy-loaded)
+    │    ├─── /branches         → BranchesComponent
+    │    ├─── /employees        → EmployeesComponent
+    │    ├─── /departments      → DepartmentsComponent
+    │    ├─── /positions        → PositionsComponent
+    │    ├─── /roles            → RolesComponent (RBAC)
+    │    ├─── /categories       → CategoriesComponent
+    │    ├─── /documents        → DocumentsComponent
+    │    ├─── /chat             → ChatComponent (WebSocket)
+    │    ├─── /tasks            → TasksComponent
+    │    ├─── /notifications    → NotificationsComponent
+    │    └─── /audit-logs       → AuditLogsComponent
+    │
+    └─── /auth (lazy-loaded)
+         ├─── /login            → LoginComponent
+         └─── /logout           → LogoutHandler
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      DATA FLOW & HTTP LAYER                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    Components
+        ↓
+    Services (14 API services)
+        ↓
+    Axios Client (axios-client.ts)
+        ├─ Request Interceptor
+        │  ├─ Auto-inject access token
+        │  └─ Add default headers
+        ├─ Response Interceptor
+        │  ├─ Check for 401
+        │  ├─ Auto-refresh token if expired
+        │  └─ Retry failed requests
+        └─ Error Handler
+           ├─ Queue failed requests during refresh
+           └─ Redirect to login if refresh fails
+        ↓
+    Backend API
+    {apiBaseUrl}/api/v1/*
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   AUTHENTICATION & TOKEN MANAGEMENT                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    Login Request
+        ↓
+    AuthService.login()
+        ↓
+    Backend: POST /auth/login
+        ↓
+    Response: { accessToken, refreshToken, permissions, roles, menu }
+        ↓
+    Store in localStorage
+        │
+        ├─ access_token      (JWT)
+        ├─ refresh_token     (JWT)
+        ├─ permissions       (JSON array)
+        ├─ roles             (JSON array)
+        └─ menu              (JSON object)
+        ↓
+    AuthService.permissions$ → BehaviorSubject (observable)
+        ↓
+    Axios Interceptor injects access_token in headers
+        ↓
+    Request succeeds OR fails with 401
+        ├─ Success → Continue
+        └─ 401 → Auto-refresh via /auth/refresh
+                 ├─ Queue subsequent requests
+                 ├─ Refresh token
+                 ├─ Update access_token in localStorage
+                 └─ Retry queued requests
+        
+    Token Refresh Config:
+    • Expiry buffer: 60 seconds
+    • Refresh interval: 5 minutes
+    • Auto-refresh before expiry
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    SERVICE ARCHITECTURE                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │                    APPLICATION LAYER                         │
+    ├──────────────────────────────────────────────────────────────┤
+    │  Components (Page + Shared)                                  │
+    │  • 11 Page Components                                        │
+    │  • 26 Shared UI Components                                   │
+    │  • 10 Layout Components                                      │
+    └────────────────────┬─────────────────────────────────────────┘
+                         │
+    ┌────────────────────▼─────────────────────────────────────────┐
+    │                   SERVICE LAYER                              │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                               │
+    │  Entity Services (11):                                        │
+    │  ├─ AuthService ..................... JWT + permissions      │
+    │  ├─ BranchService, EmployeeService                          │
+    │  ├─ DepartmentService, PositionService                      │
+    │  ├─ RoleService, CategoryService                            │
+    │  ├─ DocumentService, ChatService                            │
+    │  ├─ NotificationService, AuditLogService                    │
+    │  └─ FileService                                              │
+    │                                                               │
+    │  Utility Services (5):                                        │
+    │  ├─ BaseService .................... URL param builder      │
+    │  ├─ CommonDialogService ............ Dialog creation        │
+    │  ├─ NotificationService ............ Toast notifications    │
+    │  ├─ WebSocketService .............. WebSocket management   │
+    │  └─ TreeNodeTransformerService .... Tree transformation    │
+    │                                                               │
+    │  Layout Services (2):                                         │
+    │  ├─ LayoutService ................. Layout state            │
+    │  └─ MenuStateService .............. Menu state              │
+    │                                                               │
+    └────────────────────┬─────────────────────────────────────────┘
+                         │
+    ┌────────────────────▼─────────────────────────────────────────┐
+    │                  HTTP LAYER                                  │
+    ├──────────────────────────────────────────────────────────────┤
+    │  Axios Client (axios-client.ts)                              │
+    │  • Request Interceptor (token injection)                     │
+    │  • Response Interceptor (401 handling)                       │
+    │  • Token refresh queue                                       │
+    │  • Base URL: {apiBaseUrl}/api/v1                            │
+    │  • Default headers: JSON content-type                        │
+    └────────────────────┬─────────────────────────────────────────┘
+                         │
+    ┌────────────────────▼─────────────────────────────────────────┐
+    │               BACKEND API                                    │
+    ├──────────────────────────────────────────────────────────────┤
+    │  /api/v1/auth/*                                             │
+    │  /api/v1/branches/*                                         │
+    │  /api/v1/employees/*                                        │
+    │  /api/v1/departments/*                                      │
+    │  /api/v1/positions/*                                        │
+    │  /api/v1/roles/*                                            │
+    │  /api/v1/categories/*                                       │
+    │  /api/v1/documents/*                                        │
+    │  /api/v1/messages/* (+ WebSocket)                          │
+    │  /api/v1/notifications/*                                    │
+    │  /api/v1/audit-logs/*                                       │
+    │  /api/v1/files/*                                            │
+    └──────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     COMPONENT HIERARCHY                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    AppComponent (Root)
+        │
+        └─── RouterOutlet
+             │
+             └─── AppLayout (Protected by AuthGuard)
+                  │
+                  ├─── AppTopbar (Header)
+                  ├─── AppSidebar (Navigation)
+                  ├─── AppConfigurator (Theme)
+                  │
+                  └─── RouterOutlet (Page Container)
+                       │
+                       ├─ BranchesComponent
+                       │  └─ CustomTableComponent
+                       │     ├─ CustomButtonComponent
+                       │     ├─ CustomDialogComponent
+                       │     └─ TableFilterComponent
+                       │
+                       ├─ EmployeesComponent
+                       │  └─ CustomTableComponent
+                       │     ├─ AvatarUploadComponent
+                       │     ├─ CustomInputComponent
+                       │     └─ CustomDateComponent
+                       │
+                       ├─ DocumentsComponent
+                       │  ├─ CustomFileUploadComponent
+                       │  ├─ FilePreviewComponent
+                       │  └─ MultiImageUploadComponent
+                       │
+                       ├─ ChatComponent
+                       │  └─ WebSocket messages
+                       │     └─ NotificationToastComponent
+                       │
+                       └─ ... (other pages with shared components)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    STATE MANAGEMENT                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    localStorage
+    ├─ access_token
+    ├─ refresh_token
+    ├─ permissions
+    ├─ roles
+    └─ menu
+
+    AuthService.permissions$ (BehaviorSubject)
+    └─ Observable stream for permission-based UI rendering
+
+    MenuStateService
+    └─ Observable stream for menu state
+
+    LayoutService
+    └─ Observable stream for layout state
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      BUILD & DEPLOYMENT                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    Source Code
+        ↓
+    TypeScript Compilation
+        ↓
+    Bundling (Angular CLI)
+    ├─ Main bundle (app code)
+    ├─ Vendor bundle (dependencies)
+    ├─ Lazy bundles (page routes)
+    └─ Polyfills (zone.js)
+        ↓
+    Minification & Optimization
+        ├─ tree-shaking
+        ├─ dead code elimination
+        └─ compression
+        ↓
+    Asset Hashing (production)
+        ├─ main.xxxxx.js
+        ├─ styles.xxxxx.css
+        └─ etc.
+        ↓
+    Output Directory
+        dist/hrm-mono-frontend/
+        ├─ index.html
+        ├─ *.js
+        ├─ *.css
+        ├─ assets/
+        └─ etc.
+        ↓
+    Docker Container (optional)
+        ├─ Dockerfile
+        └─ nginx.conf
+        ↓
+    Deploy to Production
+        ├─ Nginx/Apache/CDN
+        └─ Serve static files
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   KEY ARCHITECTURAL DECISIONS                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    ✓ Standalone Components (Angular 20)
+      → No NgModules required
+      → Simplified component definitions
+
+    ✓ Lazy Loading
+      → Pages lazy-loaded on demand
+      → Auth routes separate
+      → Reduces initial bundle size
+
+    ✓ Observable Pattern (RxJS)
+      → BehaviorSubject for state
+      → switchMap for async operations
+      → Automatic subscription management
+
+    ✓ Service Layer
+      → BaseService for common functionality
+      → Each entity has dedicated service
+      → Separation of concerns
+
+    ✓ Component Reusability
+      → 26 shared components
+      → Consistent props interface
+      → Dialog service for dynamic rendering
+
+    ✓ Interceptor Pattern
+      → Axios request/response interceptors
+      → Token injection
+      → Error handling
+
+    ✓ Authentication Guard
+      → Route protection
+      → Token validation
+      → Auto-refresh before expiry
+
+    ✓ Type Safety
+      → TypeScript strict mode
+      → Comprehensive type definitions
+      → Runtime validation with Zod
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   TECHNOLOGY INTEGRATION MAP                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    User Interface
+    ├─ PrimeNG (components)
+    ├─ Tailwind CSS (styling)
+    ├─ PrimeIcons (icons)
+    └─ Aura Theme (dark mode)
+
+    Forms & Data
+    ├─ Reactive Forms (Angular)
+    ├─ Custom Validators
+    └─ Type Validation (Zod)
+
+    HTTP & API
+    ├─ Axios (HTTP client)
+    ├─ Interceptors (token management)
+    └─ Error Handling (auto-refresh)
+
+    Real-time
+    ├─ WebSocket (@stomp/stompjs)
+    ├─ Chat Service
+    └─ Notifications
+
+    File Handling
+    ├─ PDF (pdfjs-dist)
+    ├─ Excel (xlsx)
+    ├─ Word (docx-preview)
+    └─ Images (native)
+
+    State Management
+    ├─ RxJS Observables
+    ├─ BehaviorSubject
+    └─ localStorage
+
+    Development
+    ├─ TypeScript 5.8.3
+    ├─ ESLint (linting)
+    ├─ Prettier (formatting)
+    ├─ Karma (testing)
+    └─ Angular CLI (build)
+
+    Deployment
+    ├─ Docker (containerization)
+    ├─ Nginx (reverse proxy)
+    └─ Static hosting (CDN ready)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            END OF ARCHITECTURE DIAGRAM
+═══════════════════════════════════════════════════════════════════════════════

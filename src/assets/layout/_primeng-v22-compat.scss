@@ -1,0 +1,29 @@
+/*
+ * Bù khác biệt PrimeNG 21 (đang dùng, MIT) → PrimeNG 22 (Diamond).
+ * Gom một chỗ để khi nâng cấp PrimeNG chỉ cần rà file này.
+ * Các rule KHÔNG nằm trong @layer (giống CSS component của v22) nên thắng utility Tailwind có cùng thuộc tính —
+ * đó là hành vi của Diamond (vd. avatar luôn 400 dù có font-medium).
+ */
+
+/* PrimeNG 22 (Diamond) đặt font-weight cho avatar ngoài layer → thắng cả utility font-medium; PrimeNG 21 không có. */
+.p-avatar { font-weight: 400; }
+/* v22 port: nút dropdown của SplitButton là icon-only (padding-x 0, rộng = icon-only width) */
+.p-splitbutton-dropdown.p-button {
+    padding-inline: 0;
+    width: var(--p-button-icon-only-width);
+    &.p-button-sm { width: var(--p-button-sm-icon-only-width); }
+    &.p-button-lg { width: var(--p-button-lg-icon-only-width); }
+}
+/* Token knob.text.font.size của PrimeNG 22 là 1.25rem (21: 1.3rem). */
+.p-knob .p-knob-text { font-size: 1.25rem; }
+/* Các token mới của PrimeNG 22 (Diamond) mà bản 21 chưa có. */
+.p-tooltip-text { font-size: 0.875rem; }
+.p-datepicker-select-month, .p-datepicker-select-year { font-weight: 500; }
+.p-select-option, .p-multiselect-option, .p-listbox-option, .p-autocomplete-option, .p-cascadeselect-option,
+.p-menu-item-content, .p-tieredmenu-item-content, .p-contextmenu-item-content,
+.p-menubar-item-content, .p-megamenu-item-content, .p-panelmenu-item-content { transition-duration: 0s; }
+
+/* pButton có chữ trực tiếp (không qua .p-button-label) vẫn đậm như Diamond (500) */
+.p-button {
+  font-weight: var(--p-button-label-font-weight);
+}
