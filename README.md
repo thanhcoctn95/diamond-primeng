@@ -166,7 +166,7 @@ public/       Ảnh demo, font InterDisplay, logo
 
 ## Giấy phép
 
-Diamond là template trả phí của PrimeTek; repo này dựng lại giao diện của nó nên để private. `LICENSE.md` là giấy phép MIT đi kèm mã nguồn gốc của PrimeTek.
+Thiết kế Diamond thuộc về PrimeTek (template trả phí); repo này là bản dựng lại giao diện để học và tham khảo. `LICENSE.md` là giấy phép MIT đi kèm mã nguồn gốc của PrimeTek.
 
 ## Credits
 
