@@ -58,5 +58,15 @@
     "prettier": "^3.6.2",
     "tailwindcss": "^4.1.11",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "primeng": {
+      "@angular/cdk": "$@angular/cdk",
+      "@angular/common": "$@angular/common",
+      "@angular/core": "$@angular/core",
+      "@angular/forms": "$@angular/forms",
+      "@angular/platform-browser": "$@angular/platform-browser",
+      "@angular/router": "$@angular/router"
+    }
   }
 }
